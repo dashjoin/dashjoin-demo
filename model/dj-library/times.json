@@ -1,0 +1,15 @@
+{
+    "ID": "times",
+    "description": "a x b",
+    "expression": "function($a, $b) { $a * $b }",
+    "tests": [
+        {
+            "description": "basic",
+            "parameters": [
+                3,
+                2
+            ],
+            "expected": 6
+        }
+    ]
+}

@@ -34,42 +34,11 @@ Dashjoin.exe
 
 ## Unit Testing the App
 
-This demo comes with a JUnit test that performs the following checks:
+It is possible to define reusable JSONata functions along with unit tests.
+The file [times.json](model/dj-function/times.json) is an example.
+It contains the expression which defines a simple function to multiply parameters.
+Please also refer to the search example in [dj-function](model/dj-function/). It
+defines a more complex function to find entries in a two dimensional array.
 
-* makes sure all JSON files can be parsed
-* makes sure layout use legal widget names
-* makes sure JSONata expressions are syntactically correct
-
-In addition to these syntactical checks, it is possible to test JSONata expressions using this test:
-
-```
-  @Test
-  public void testLogic() throws Exception {
-    testDriver("test.json");
-  }
-```
-
-The file [test.json](test.json) is structured as follows:
-
-```
-{
-    "test": {
-        "file": path to the file containing the expression to be checked
-        "expression": JSONata expression that selects the expression to be checked
-    },
-    "basedata": optional common test data for the test cases
-    "cases": {
-        "name": {
-            "data": test data (will be merged with the base data)
-            "expected": expected JSONata output
-        }
-        ...
-    }
-}
-```
-
-To run the unit test:
-
-```
-dashjoin-demo>mvn test
-```
+To run the unit, open the function library at /#/config/dj-library and press the run test suites button,
+or visit the App linting page /#/page/Lint, which also runs all unit tests and also performs additional syntax checks.
