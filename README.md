@@ -35,9 +35,9 @@ Dashjoin.exe
 ## Unit Testing the App
 
 It is possible to define reusable JSONata functions along with unit tests.
-The file [times.json](model/dj-function/times.json) is an example.
+The file [times.json](model/dj-library/times.json) is an example.
 It contains the expression which defines a simple function to multiply parameters.
-Please also refer to the search example in [dj-function](model/dj-function/). It
+Please also refer to the search example in [dj-library](model/dj-library/). It
 defines a more complex function to find entries in a two dimensional array.
 
 To run the unit, open the function library at /#/config/dj-library and press the run test suites button,
