@@ -24,7 +24,7 @@
                 "schema": {
                     "properties": {
                         "ID": {
-                            "hidden": true
+                            "exclude": true
                         }
                     }
                 },
@@ -48,9 +48,15 @@
                     "SHIP_COUNTRY",
                     "FREIGHT"
                 ],
-                "filters": {
-                    "SHIP_COUNTRY": "Germany",
-                    "FREIGHT": "> 100"
+                "schema": {
+                    "properties": {
+                        "SHIP_COUNTRY": {
+                            "filter": "Germany"
+                        },
+                        "FREIGHT": {
+                            "filter": "> 100"
+                        }
+                    }
                 }
             },
             {
@@ -60,7 +66,7 @@
                 "children": [
                     {
                         "widget": "markdown",
-                        "markdown": "- **Open orders**: a table from an `expression` (unshipped orders, earliest first). Its `actions` work on the selected rows (`selected`): `$confirm`, `$update` and `$refresh`; `$progress` shows a bar while the reminders go out. The `ID` column carries the key; the `schema` hides it.\n- **All orders**: the database table ORDERS, paged by the server. `filters` presets the filter row: `Germany` (equals), `~ land` (contains), `> 100`, `<> USA`, dates as shown (`>= 5/1/1998`).\n- Open an order: the edit form, the order lines (**editRelated**), an invoice (**display** and **table** in a container) with a print button (**html** with a `script`) and links."
+                        "markdown": "- **Open orders**: a table from an `expression` (unshipped orders, earliest first). Its `actions` work on the selected rows (`selected`): `$confirm`, `$update` and `$refresh`; `$progress` shows a bar while the reminders go out. The `ID` column carries the key; `\"exclude\": true` in the `schema` leaves it out (`\"hidden\": true` would only start the table without it - the column chooser offers it).\n- **All orders**: the database table ORDERS, paged by the server. `\"filter\"` on a column in the `schema` presets the filter row: `Germany` (equals), `~ land` (contains), `> 100`, `<> USA`, dates as shown (`>= 5/1/1998`).\n- Open an order: the edit form, the order lines (**editRelated**), an invoice (**display** and **table** in a container) with a print button (**html** with a `script`) and links."
                     }
                 ]
             }

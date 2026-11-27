@@ -8,7 +8,7 @@
         "children": [
             {
                 "widget": "markdown",
-                "markdown": "## Table filters\n\nEvery table has a **Filter** row (one input per column). Enter applies a filter, Esc clears it. All filters of a table must match.\n\n| Filter | Meaning |\n|---|---|\n| `Germany` | equals |\n| `~ land` | contains (ignoring case) |\n| `> 500`, `>= 500`, `< 1`, `<= 1` | compares - numbers as numbers, dates as dates |\n| `<> USA` (or `!= USA`) | not equal |\n\nDates and numbers can be typed the way the table shows them (`7/4/1996` in English, `4.7.1996` in German) - they are converted when the filter is applied. The tables below start with filters set in their layout (`\"filters\": {\"Country\": \"Germany\"}`); change or clear them to try your own.",
+                "markdown": "## Table filters\n\nEvery table has a **Filter** row (one input per column). Enter applies a filter, Esc clears it. All filters of a table must match.\n\n| Filter | Meaning |\n|---|---|\n| `Germany` | equals |\n| `~ land` | contains (ignoring case) |\n| `> 500`, `>= 500`, `< 1`, `<= 1` | compares - numbers as numbers, dates as dates |\n| `<> USA` (or `!= USA`) | not equal |\n\nDates and numbers can be typed the way the table shows them (`7/4/1996` in English, `4.7.1996` in German) - they are converted when the filter is applied. The tables below start with filters set in their layout (`\"filter\"` on the column in the schema: `\"schema\": {\"properties\": {\"Country\": {\"filter\": \"Germany\"}}}`); change or clear them to try your own.",
                 "class": "md:col-span-12"
             },
             {
@@ -17,8 +17,12 @@
                 "database": "northwind",
                 "query": "nw-orders",
                 "perPage": 5,
-                "filters": {
-                    "Country": "Germany"
+                "schema": {
+                    "properties": {
+                        "Country": {
+                            "filter": "Germany"
+                        }
+                    }
                 },
                 "class": "md:col-span-6"
             },
@@ -28,8 +32,12 @@
                 "database": "northwind",
                 "query": "nw-orders",
                 "perPage": 5,
-                "filters": {
-                    "Country": "~ land"
+                "schema": {
+                    "properties": {
+                        "Country": {
+                            "filter": "~ land"
+                        }
+                    }
                 },
                 "class": "md:col-span-6"
             },
@@ -39,8 +47,12 @@
                 "database": "northwind",
                 "query": "nw-orders",
                 "perPage": 5,
-                "filters": {
-                    "Freight": "> 500"
+                "schema": {
+                    "properties": {
+                        "Freight": {
+                            "filter": "> 500"
+                        }
+                    }
                 },
                 "class": "md:col-span-6"
             },
@@ -50,9 +62,15 @@
                 "database": "northwind",
                 "query": "nw-orders",
                 "perPage": 5,
-                "filters": {
-                    "Country": "USA",
-                    "Ordered": ">= 1998-05-01"
+                "schema": {
+                    "properties": {
+                        "Country": {
+                            "filter": "USA"
+                        },
+                        "Ordered": {
+                            "filter": ">= 1998-05-01"
+                        }
+                    }
                 },
                 "class": "md:col-span-6"
             },
@@ -62,9 +80,15 @@
                 "database": "northwind",
                 "query": "nw-orders",
                 "perPage": 5,
-                "filters": {
-                    "Country": "<> USA",
-                    "Freight": "< 1"
+                "schema": {
+                    "properties": {
+                        "Country": {
+                            "filter": "<> USA"
+                        },
+                        "Freight": {
+                            "filter": "< 1"
+                        }
+                    }
                 },
                 "class": "md:col-span-6"
             },
@@ -72,8 +96,12 @@
                 "widget": "table",
                 "title": "Arrays: tags contain \"admin\" (expression data)",
                 "expression": "[{\"user\": \"ann\", \"tags\": [\"admin\", \"sales\"]}, {\"user\": \"bob\", \"tags\": [\"sales\"]}, {\"user\": \"cid\", \"tags\": [\"admin\"]}, {\"user\": \"dan\", \"tags\": []}]",
-                "filters": {
-                    "tags": "admin"
+                "schema": {
+                    "properties": {
+                        "tags": {
+                            "filter": "admin"
+                        }
+                    }
                 },
                 "class": "md:col-span-6"
             },
@@ -95,9 +123,15 @@
                     "ORDER_DATE",
                     "FREIGHT"
                 ],
-                "filters": {
-                    "SHIP_COUNTRY": "Germany",
-                    "FREIGHT": "> 100"
+                "schema": {
+                    "properties": {
+                        "SHIP_COUNTRY": {
+                            "filter": "Germany"
+                        },
+                        "FREIGHT": {
+                            "filter": "> 100"
+                        }
+                    }
                 },
                 "class": "md:col-span-12"
             }

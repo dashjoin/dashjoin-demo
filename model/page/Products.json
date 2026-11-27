@@ -59,7 +59,7 @@
                 "schema": {
                     "properties": {
                         "ID": {
-                            "hidden": true
+                            "exclude": true
                         }
                     }
                 },
