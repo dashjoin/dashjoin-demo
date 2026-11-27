@@ -1,0 +1,10 @@
+{
+    "ID": "low-stock",
+    "djClassName": "org.dashjoin.function.Invoke",
+    "comment": "products to reorder: in stock and on order below the reorder level",
+    "expression": "$all('northwind', 'PRODUCTS')[DISCONTINUED = 0 and UNITS_IN_STOCK + UNITS_ON_ORDER <= REORDER_LEVEL]",
+    "type": "read",
+    "roles": [
+        "authenticated"
+    ]
+}

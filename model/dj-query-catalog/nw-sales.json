@@ -1,0 +1,19 @@
+{
+    "ID": "nw-sales",
+    "database": "dj/northwind",
+    "type": "read",
+    "query-pointer": "sql",
+    "roles": [
+        "authenticated"
+    ],
+    "arguments": {
+        "year": {
+            "type": "integer",
+            "sample": "1997"
+        },
+        "country": {
+            "type": "string",
+            "sample": ""
+        }
+    }
+}

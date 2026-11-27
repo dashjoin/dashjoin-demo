@@ -1,0 +1,15 @@
+{
+    "ID": "nw-product-sales",
+    "database": "dj/northwind",
+    "type": "read",
+    "query-pointer": "sql",
+    "roles": [
+        "authenticated"
+    ],
+    "arguments": {
+        "product": {
+            "type": "integer",
+            "sample": "38"
+        }
+    }
+}

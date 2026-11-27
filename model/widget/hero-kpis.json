@@ -1,0 +1,7 @@
+{
+    "ID": "hero-kpis",
+    "layout": {
+        "widget": "react-component",
+        "source-pointer": "tsx"
+    }
+}

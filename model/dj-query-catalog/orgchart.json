@@ -1,11 +1,11 @@
 {
+    "ID": "orgchart",
     "database": "dj/northwind",
-    "query": "SELECT\n  \"EMPLOYEES\".\"EMPLOYEE_ID\"\nFROM\n  \"EMPLOYEES\"\nWHERE\n  EMPLOYEES.REPORTS_TO = ${node}",
+    "type": "read",
+    "query": "SELECT \"EMPLOYEES\".\"EMPLOYEE_ID\" FROM \"EMPLOYEES\" WHERE EMPLOYEES.REPORTS_TO = ${node}",
     "roles": [
         "authenticated"
     ],
-    "ID": "orgchart",
-    "type": "read",
     "arguments": {
         "node": {
             "type": "integer",

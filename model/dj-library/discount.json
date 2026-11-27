@@ -1,0 +1,28 @@
+{
+    "ID": "discount",
+    "description": "Order total after discount: 5% off from 100, 10% off from 1000",
+    "expression": "function($total) { $total >= 1000 ? $total * 0.9 : $total >= 100 ? $total * 0.95 : $total }",
+    "tests": [
+        {
+            "description": "small orders pay full price",
+            "parameters": [
+                50
+            ],
+            "expected": 50
+        },
+        {
+            "description": "5% from 100",
+            "parameters": [
+                200
+            ],
+            "expected": 190
+        },
+        {
+            "description": "10% from 1000",
+            "parameters": [
+                1000
+            ],
+            "expected": 900
+        }
+    ]
+}

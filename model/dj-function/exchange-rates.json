@@ -1,0 +1,12 @@
+{
+    "ID": "exchange-rates",
+    "djClassName": "org.dashjoin.function.RestJson",
+    "comment": "USD exchange rates of the European Central Bank, e.g. $call(\"exchange-rates\", {\"to\": \"EUR\"})",
+    "url": "https://api.frankfurter.app/latest?from=USD&to=${to}",
+    "method": "GET",
+    "contentType": "application/json",
+    "type": "read",
+    "roles": [
+        "authenticated"
+    ]
+}

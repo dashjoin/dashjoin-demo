@@ -1,12 +1,12 @@
 {
     "$schema": "https://dashjoin.com/schema/app-manifest-v1.json",
     "license": "Apache 2.0",
-    "name": "Dashjoin Demo Application",
+    "name": "Dashjoin Demo: Northwind Traders",
     "categories": [
         "Demo",
         "Training"
     ],
-    "description": "Dashjoin Demo app showing base capabilities of the platform",
+    "description": "Northwind Traders, built with Dashjoin: dashboards, record pages, forms, wizards, maps, charts, functions and React widgets on the Northwind sample database",
     "author": "Dashjoin",
     "website": "https://dashjoin.com",
     "url": "https://github.com/dashjoin/dashjoin-demo",

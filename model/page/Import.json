@@ -1,0 +1,34 @@
+{
+    "ID": "Import",
+    "layout": {
+        "widget": "page",
+        "children": [
+            {
+                "widget": "upload",
+                "title": "Import a spreadsheet into Northwind",
+                "database": "northwind",
+                "card": true,
+                "class": "md:col-span-6"
+            },
+            {
+                "widget": "uploadfile",
+                "title": "Upload files for the app (e.g. product photos)",
+                "preserveFolders": true,
+                "allowFolderSelectionRecursive": true,
+                "card": true,
+                "class": "md:col-span-6"
+            },
+            {
+                "widget": "expansion",
+                "text": "How this page works",
+                "class": "md:col-span-12",
+                "children": [
+                    {
+                        "widget": "markdown",
+                        "markdown": "- **upload** imports `.csv`, `.xlsx`, `.json` or `.sqlite` files into a database: the platform detects tables (the file or sheet name), columns and types, and shows a preview before it writes. A file named `SHIPPERS.csv` adds rows to SHIPPERS; a new name creates a table.\n- **uploadfile** stores files in the app's `upload` folder, folders included. Functions read them from there, e.g. `$openJson('file:upload/test.json')`."
+                    }
+                ]
+            }
+        ]
+    }
+}

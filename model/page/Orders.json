@@ -1,0 +1,69 @@
+{
+    "ID": "Orders",
+    "layout": {
+        "widget": "page",
+        "children": [
+            {
+                "widget": "button",
+                "text": "New order",
+                "icon": "add_shopping_cart",
+                "class": "md:col-span-3",
+                "onClick": "$navigate('/page/NewOrder')"
+            },
+            {
+                "widget": "text",
+                "class": "md:col-span-9 self-center text-muted-foreground",
+                "text": "Select orders to ship them or to remind the customer."
+            },
+            {
+                "widget": "table",
+                "title": "Open orders",
+                "class": "md:col-span-12",
+                "perPage": 5,
+                "expression": "$all('northwind', 'ORDERS', null, null, 'REQUIRED_DATE')[$not(SHIPPED_DATE)].{'ID': ORDER_ID, 'Order': {'database': 'northwind', 'table': 'ORDERS', 'pk': [ORDER_ID]}, 'Customer': {'database': 'northwind', 'table': 'CUSTOMERS', 'pk': [CUSTOMER_ID]}, 'Required': REQUIRED_DATE, 'Country': SHIP_COUNTRY}",
+                "schema": {
+                    "properties": {
+                        "ID": {
+                            "hidden": true
+                        }
+                    }
+                },
+                "actions": {
+                    "Mark as shipped": "($confirm('Ship ' & $count(selected) & ' orders today?') ? ($today := $substring($now(), 0, 10); selected.$update('northwind', 'ORDERS', ID, {'SHIPPED_DATE': $today}); $refresh()))",
+                    "Remind customers": "($map(selected, function($o, $i) { ($progress({'message': 'Sending reminders', 'detail': 'Order ' & $o.ID, 'value': $i + 1, 'max': $count(selected)}); $sleep(500)) }); $notify($count(selected) & ' reminders sent'))"
+                }
+            },
+            {
+                "widget": "table",
+                "title": "All orders - try the filter row",
+                "class": "md:col-span-12",
+                "database": "northwind",
+                "table": "ORDERS",
+                "perPage": 5,
+                "columns": [
+                    "ORDER_ID",
+                    "CUSTOMER_ID",
+                    "EMPLOYEE_ID",
+                    "ORDER_DATE",
+                    "SHIP_COUNTRY",
+                    "FREIGHT"
+                ],
+                "filters": {
+                    "SHIP_COUNTRY": "Germany",
+                    "FREIGHT": "> 100"
+                }
+            },
+            {
+                "widget": "expansion",
+                "text": "How this page works",
+                "class": "md:col-span-12",
+                "children": [
+                    {
+                        "widget": "markdown",
+                        "markdown": "- **Open orders**: a table from an `expression` (unshipped orders, earliest first). Its `actions` work on the selected rows (`selected`): `$confirm`, `$update` and `$refresh`; `$progress` shows a bar while the reminders go out. The `ID` column carries the key; the `schema` hides it.\n- **All orders**: the database table ORDERS, paged by the server. `filters` presets the filter row: `Germany` (equals), `~ land` (contains), `> 100`, `<> USA`, dates as shown (`>= 5/1/1998`).\n- Open an order: the edit form, the order lines (**editRelated**), an invoice (**display** and **table** in a container) with a print button (**html** with a `script`) and links."
+                    }
+                ]
+            }
+        ]
+    }
+}

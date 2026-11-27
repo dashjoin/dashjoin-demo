@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" role="img" aria-labelledby="title">
+  <title id="title">Northwind: customers, orders and products</title>
+  <rect width="480" height="240" rx="16" fill="#f0fdfa"/>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" text-anchor="middle">
+    <g fill="#ffffff" stroke="#0f766e" stroke-width="2">
+      <rect x="30" y="90" width="120" height="60" rx="10"/>
+      <rect x="180" y="90" width="120" height="60" rx="10"/>
+      <rect x="330" y="90" width="120" height="60" rx="10"/>
+    </g>
+    <g stroke="#0f766e" stroke-width="2" fill="none" marker-end="url(#arrow)">
+      <path d="M150 120 H176"/>
+      <path d="M300 120 H326"/>
+    </g>
+    <g fill="#134e4a">
+      <text x="90" y="125">Customers</text>
+      <text x="240" y="125">Orders</text>
+      <text x="390" y="125">Products</text>
+    </g>
+    <text x="240" y="50" fill="#0f766e" font-size="18" font-weight="600">Northwind</text>
+    <text x="240" y="195" fill="#5f7d7a" font-size="13">served from the app folder: assets/images/northwind.svg</text>
+  </g>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+</svg>

@@ -1,0 +1,36 @@
+{
+    "ID": "stat",
+    "parameters": {
+        "type": "object",
+        "required": [
+            "label",
+            "value"
+        ],
+        "properties": {
+            "label": {
+                "type": "string",
+                "description": "What is counted"
+            },
+            "value": {
+                "type": "string",
+                "description": "JSONata expression for the number"
+            }
+        }
+    },
+    "layout": {
+        "widget": "container",
+        "card": true,
+        "children": [
+            {
+                "widget": "text",
+                "text": "${widget.label}",
+                "class": "text-sm uppercase tracking-wide text-muted-foreground"
+            },
+            {
+                "widget": "display",
+                "display": "$eval(widget.value)",
+                "class": "text-3xl font-semibold tabular-nums"
+            }
+        ]
+    }
+}

@@ -1,0 +1,48 @@
+{
+    "ID": "Customers",
+    "layout": {
+        "widget": "page",
+        "children": [
+            {
+                "widget": "toolbar",
+                "class": "md:col-span-12",
+                "children": [
+                    {
+                        "widget": "text",
+                        "text": "Find a customer:"
+                    },
+                    {
+                        "widget": "search",
+                        "database": "northwind",
+                        "table": "CUSTOMERS"
+                    }
+                ]
+            },
+            {
+                "widget": "map",
+                "title": "Customers per country - click a country",
+                "class": "md:col-span-7",
+                "display": "{'countries': $query('northwind', 'nw-customer-countries').{'country': address, 'value': Customers, 'Country': Country}, 'scale': true}",
+                "onClick": "$setVariable('country', value.Country)"
+            },
+            {
+                "widget": "table",
+                "title": "Customers in ${variable.country ? variable.country : 'Germany'}",
+                "class": "md:col-span-5",
+                "perPage": 8,
+                "expression": "$all('northwind', 'CUSTOMERS', null, null, 'COMPANY_NAME', false, {'COUNTRY': variable.country ? variable.country : 'Germany'}).{'Customer': {'database': 'northwind', 'table': 'CUSTOMERS', 'pk': [CUSTOMER_ID]}, 'City': CITY, 'Contact': CONTACT_NAME}"
+            },
+            {
+                "widget": "expansion",
+                "text": "How this page works",
+                "class": "md:col-span-12",
+                "children": [
+                    {
+                        "widget": "markdown",
+                        "markdown": "- **map**: `countries` colors ISO country codes by a value - here from the catalog query `nw-customer-countries`. `onClick` runs `$setVariable('country', value.Country)`.\n- **table**: its `expression` reads `variable.country`, so it runs again whenever the map sets it. `$all(database, table, offset, limit, sort, descending, filter)` reads records; `{database, table, pk}` is a link to a record.\n- **search** with `database` and `table` searches only the customers.\n- Open a customer: its page (`instanceLayout` of CUSTOMERS in `model/dj-database/dj%2Fnorthwind.json`) has a form, the address on a map, the customer's orders and links."
+                    }
+                ]
+            }
+        ]
+    }
+}

@@ -1,0 +1,174 @@
+{
+    "ID": "NewOrder",
+    "layout": {
+        "widget": "page",
+        "frame": {
+            "title": "New order"
+        },
+        "children": [
+            {
+                "widget": "stepper",
+                "card": true,
+                "class": "md:col-span-12",
+                "variable": "step",
+                "children": [
+                    {
+                        "widget": "button",
+                        "title": "Customer",
+                        "text": "Next",
+                        "expression": "variable.newOrder",
+                        "schema": {
+                            "type": "object",
+                            "required": [
+                                "customer",
+                                "employee"
+                            ],
+                            "properties": {
+                                "customer": {
+                                    "type": "string",
+                                    "title": "Customer",
+                                    "ref": "dj/northwind/CUSTOMERS/CUSTOMER_ID"
+                                },
+                                "employee": {
+                                    "type": "integer",
+                                    "title": "Sales person",
+                                    "ref": "dj/northwind/EMPLOYEES/EMPLOYEE_ID"
+                                },
+                                "shipVia": {
+                                    "type": "integer",
+                                    "title": "Shipper",
+                                    "ref": "dj/northwind/SHIPPERS/SHIPPER_ID"
+                                },
+                                "required": {
+                                    "type": "string",
+                                    "title": "Required by",
+                                    "format": "date"
+                                }
+                            }
+                        },
+                        "onClick": "($setVariable('newOrder', form); $setVariable('step', 1))"
+                    },
+                    {
+                        "widget": "container",
+                        "title": "Products",
+                        "children": [
+                            {
+                                "widget": "button",
+                                "text": "Next",
+                                "expression": "{'lines': variable.lines}",
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "lines"
+                                    ],
+                                    "properties": {
+                                        "lines": {
+                                            "type": "array",
+                                            "title": "Order lines",
+                                            "items": {
+                                                "type": "object",
+                                                "required": [
+                                                    "product",
+                                                    "quantity"
+                                                ],
+                                                "properties": {
+                                                    "product": {
+                                                        "type": "integer",
+                                                        "title": "Product",
+                                                        "ref": "dj/northwind/PRODUCTS/PRODUCT_ID"
+                                                    },
+                                                    "quantity": {
+                                                        "type": "integer",
+                                                        "title": "Quantity",
+                                                        "minimum": 1
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "onClick": "($setVariable('lines', form.lines); $setVariable('step', 2))"
+                            },
+                            {
+                                "widget": "button",
+                                "text": "Back",
+                                "onClick": "$setVariable('step', 0)"
+                            }
+                        ]
+                    },
+                    {
+                        "widget": "container",
+                        "title": "Confirm",
+                        "children": [
+                            {
+                                "widget": "table",
+                                "title": "Your order",
+                                "hideTableActions": true,
+                                "hideTablePagination": true,
+                                "columns": [
+                                    "Product",
+                                    "Quantity",
+                                    "Price",
+                                    "Total"
+                                ],
+                                "expression": "variable.lines.( $p := $read('northwind', 'PRODUCTS', product); {'Product': $p.PRODUCT_NAME, 'Quantity': quantity, 'Price': $p.UNIT_PRICE, 'Total': $p.UNIT_PRICE * quantity} )",
+                                "schema": {
+                                    "properties": {
+                                        "Price": {
+                                            "format": "currency:USD"
+                                        },
+                                        "Total": {
+                                            "format": "currency:USD"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "widget": "display",
+                                "display": "( $discount := $use('discount') ~> $eval; $sum := $sum(variable.lines.($read('northwind', 'PRODUCTS', product).UNIT_PRICE * quantity)); {'Customer': $read('northwind', 'CUSTOMERS', variable.newOrder.customer).COMPANY_NAME, 'Total': $sum, 'After discount': $round($discount($sum), 2)} )",
+                                "schema": {
+                                    "properties": {
+                                        "Customer": {
+                                            "icon": "store"
+                                        },
+                                        "Total": {
+                                            "icon": "receipt",
+                                            "format": "currency:USD"
+                                        },
+                                        "After discount": {
+                                            "icon": "sell",
+                                            "format": "currency:USD"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "widget": "button",
+                                "text": "Place order",
+                                "icon": "check",
+                                "deleteConfirmation": "Place this order?",
+                                "onClick": "( $progress('Placing the order'); $o := variable.newOrder; $id := $max($all('northwind', 'ORDERS').ORDER_ID) + 1; $create('northwind', 'ORDERS', {'ORDER_ID': $id, 'CUSTOMER_ID': $o.customer, 'EMPLOYEE_ID': $o.employee, 'SHIP_VIA': $o.shipVia, 'REQUIRED_DATE': $o.required}); variable.lines.( $p := $read('northwind', 'PRODUCTS', product); $create('northwind', 'ORDER_DETAILS', {'ORDER_ID': $id, 'PRODUCT_ID': product, 'QUANTITY': quantity, 'UNIT_PRICE': $p.UNIT_PRICE, 'DISCOUNT': 0}) ); $setVariable('newOrder', null); $setVariable('lines', null); $setVariable('step', 0); $navigate({'database': 'northwind', 'table': 'ORDERS', 'pk': [$id]}) )"
+                            },
+                            {
+                                "widget": "button",
+                                "text": "Back",
+                                "onClick": "$setVariable('step', 1)"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "widget": "expansion",
+                "text": "How this page works",
+                "class": "md:col-span-12",
+                "children": [
+                    {
+                        "widget": "markdown",
+                        "markdown": "- **stepper**: its children are the steps, a child's `title` labels it. The step shown is `variable.step`; the buttons move it with `$setVariable`.\n- **button** with a `schema` is a form. `ref` turns a field into a lookup of Northwind records (type a name, the key is stored); an array of objects becomes a list of lines. `expression` fills the form again when you go back.\n- **display** on the last step calls the library function `discount` (`model/dj-library/discount.json`, with unit tests): `$use('discount') ~> $eval`.\n- **Place order** asks first (`deleteConfirmation`), creates the order and its lines with `$create` and opens the new order. The order date is set by the `before-create` trigger of ORDERS in `dj%2Fnorthwind.json`."
+                    }
+                ]
+            }
+        ]
+    }
+}

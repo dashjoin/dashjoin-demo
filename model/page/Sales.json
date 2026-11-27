@@ -1,0 +1,111 @@
+{
+    "ID": "Sales",
+    "layout": {
+        "widget": "page",
+        "children": [
+            {
+                "widget": "variable",
+                "title": "Filter",
+                "text": "Apply",
+                "class": "md:col-span-12",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "year": {
+                            "type": "integer",
+                            "title": "Year",
+                            "widget": "select",
+                            "options": "[1996, 1997, 1998]",
+                            "class": "md:col-span-6"
+                        },
+                        "salesCountry": {
+                            "type": "string",
+                            "title": "Ship country (empty: all)",
+                            "widget": "select",
+                            "options": "$distinct($all('northwind', 'CUSTOMERS').COUNTRY)^($)",
+                            "class": "md:col-span-6"
+                        }
+                    }
+                }
+            },
+            {
+                "widget": "chart",
+                "title": "Revenue per month and category in ${(variable.year ? variable.year : 1997)}",
+                "class": "md:col-span-8",
+                "chart": "bar",
+                "expression": "$query('northwind', 'nw-sales', {'year': (variable.year ? variable.year : 1997), 'country': (variable.salesCountry ? variable.salesCountry : '')}).{'Category': Category, 'Month': Month, 'Revenue': Revenue}",
+                "chartOptions": {
+                    "scales": {
+                        "x": {
+                            "stacked": true
+                        },
+                        "y": {
+                            "stacked": true
+                        }
+                    }
+                }
+            },
+            {
+                "widget": "chart",
+                "title": "Share per category",
+                "class": "md:col-span-4",
+                "chart": "pie",
+                "expression": "( $r := $query('northwind', 'nw-sales', {'year': (variable.year ? variable.year : 1997), 'country': (variable.salesCountry ? variable.salesCountry : '')}); $distinct($r.Category).( $c := $; {'Category': $c, 'Revenue': $sum($r[Category = $c].Revenue)} ) )"
+            },
+            {
+                "widget": "analytics",
+                "title": "Ad hoc: freight per shipper",
+                "card": true,
+                "class": "md:col-span-12",
+                "database": "northwind",
+                "table": "ORDERS",
+                "chart": "bar",
+                "columns": [
+                    {
+                        "name": "SHIP_VIA",
+                        "aggregation": "GROUP_BY"
+                    },
+                    {
+                        "name": "ORDER_ID",
+                        "aggregation": "COUNT"
+                    },
+                    {
+                        "name": "FREIGHT",
+                        "aggregation": "SUM"
+                    }
+                ],
+                "filter": [
+                    {
+                        "name": "SHIP_COUNTRY",
+                        "operator": "IN",
+                        "input": "selectmultiple",
+                        "title": "Ship countries"
+                    },
+                    {
+                        "name": "FREIGHT",
+                        "operator": "BETWEEN",
+                        "input": "slider",
+                        "title": "Freight"
+                    },
+                    {
+                        "name": "ORDER_DATE",
+                        "operator": ">=",
+                        "input": "date",
+                        "title": "Ordered from"
+                    }
+                ]
+            },
+            {
+                "widget": "expansion",
+                "text": "How this page works",
+                "class": "md:col-span-12",
+                "children": [
+                    {
+                        "widget": "markdown",
+                        "markdown": "- **variable** is a form that sets session variables: `variable.year`, `variable.salesCountry`. Its `select` options are expressions (`$distinct(...)` lists the countries).\n- Both **charts** call the catalog query `nw-sales` with these variables as arguments, so they follow the form. Rows with three columns (series, label, value) become one series per category; `chartOptions` (Chart.js options) stacks the bars.\n- **analytics** builds the query itself: the layout picks the columns with an aggregation (group by, count, sum) and the filter inputs."
+                    }
+                ]
+            }
+        ]
+    }
+}

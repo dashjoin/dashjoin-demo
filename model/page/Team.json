@@ -1,0 +1,60 @@
+{
+    "ID": "Team",
+    "layout": {
+        "widget": "page",
+        "children": [
+            {
+                "widget": "tree",
+                "title": "Reports to Andrew Fuller",
+                "card": true,
+                "class": "md:col-span-4",
+                "database": "northwind",
+                "query": "orgchart",
+                "arguments": "{'node': 2}"
+            },
+            {
+                "widget": "diagram",
+                "title": "Org chart: connect a manager to an employee, or delete a line",
+                "card": true,
+                "class": "md:col-span-8",
+                "nodes": "$all('northwind', 'EMPLOYEES').{'id': EMPLOYEE_ID, 'database': 'northwind', 'table': 'EMPLOYEES', 'data': {'label': FIRST_NAME & ' ' & LAST_NAME}}",
+                "edges": "$all('northwind', 'EMPLOYEES')[REPORTS_TO != null].{'source': REPORTS_TO, 'target': EMPLOYEE_ID}",
+                "addEdge": "$update('northwind', 'EMPLOYEES', edge.target, {'REPORTS_TO': $number(edge.source)})",
+                "removeEdge": "$update('northwind', 'EMPLOYEES', edge.target, {'REPORTS_TO': null})"
+            },
+            {
+                "widget": "graph",
+                "title": "The team as a graph: click a person to add their orders and territories",
+                "card": true,
+                "class": "md:col-span-12",
+                "nodes": "$all('northwind', 'EMPLOYEES').{'database': 'northwind', 'table': 'EMPLOYEES', 'pk': [EMPLOYEE_ID]}"
+            },
+            {
+                "widget": "table",
+                "title": "Sales per person",
+                "class": "md:col-span-12",
+                "mode": "auto",
+                "database": "northwind",
+                "query": "nw-top-employees",
+                "schema": {
+                    "properties": {
+                        "Revenue": {
+                            "format": "currency:USD:0"
+                        }
+                    }
+                }
+            },
+            {
+                "widget": "expansion",
+                "text": "How this page works",
+                "class": "md:col-span-12",
+                "children": [
+                    {
+                        "widget": "markdown",
+                        "markdown": "- **tree**: the catalog query `orgchart` returns the direct reports of `node`; opening a person runs it again for them.\n- **diagram**: `nodes` and `edges` are expressions; drawing or deleting a line runs `addEdge` / `removeEdge`, which update `REPORTS_TO`.\n- **graph**: records and their foreign keys - here all employees, linked by `REPORTS_TO`. A click adds a node's neighbours, a right click removes it, Ctrl / Cmd click shows details.\n- **table** with `mode: auto` is a list on phones. The `schema` formats the revenue as currency."
+                    }
+                ]
+            }
+        ]
+    }
+}

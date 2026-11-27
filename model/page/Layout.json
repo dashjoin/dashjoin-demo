@@ -1,0 +1,128 @@
+{
+    "ID": "Layout",
+    "layout": {
+        "widget": "page",
+        "frame": {
+            "title": "Layout and style"
+        },
+        "children": [
+            {
+                "widget": "markdown",
+                "class": "md:col-span-12",
+                "markdown": "Pages are a grid of 12 columns. A widget's `class` sets its width (`md:col-span-4`: a third from tablet size on, full width on phones) and any Tailwind utility; colors come from the theme (`bg-primary`, `text-muted-foreground`), so they follow dark mode and the app's `assets/theme.css`."
+            },
+            {
+                "widget": "text",
+                "class": "md:col-span-4 rounded-lg p-4 bg-primary text-primary-foreground",
+                "icon": "local_shipping",
+                "text": "Free shipping from $500"
+            },
+            {
+                "widget": "text",
+                "class": "md:col-span-4 rounded-lg p-4 bg-accent text-accent-foreground",
+                "icon": "eco",
+                "text": "Organic products: 12"
+            },
+            {
+                "widget": "text",
+                "card": true,
+                "class": "md:col-span-4 hidden md:block",
+                "icon": "desktop_windows",
+                "text": "Only on larger screens"
+            },
+            {
+                "widget": "table",
+                "title": "Our team (a list)",
+                "class": "md:col-span-4",
+                "database": "northwind",
+                "table": "EMPLOYEES",
+                "mode": "mobile",
+                "perPage": 5,
+                "hideTableActions": true,
+                "primaryText": "LAST_NAME",
+                "secondaryText": "TITLE",
+                "tertiaryText": "CITY"
+            },
+            {
+                "widget": "markdown",
+                "title": "Images from the app folder",
+                "card": true,
+                "class": "md:col-span-4",
+                "markdown": "![Northwind](/assets/images/northwind.svg)\n\nFiles in `assets/` are served at `/assets/...`: `![Northwind](/assets/images/northwind.svg)`"
+            },
+            {
+                "widget": "html",
+                "title": "HTML with a template",
+                "card": true,
+                "class": "md:col-span-4",
+                "context": "{'n': $count($all('northwind', 'SUPPLIERS'))}",
+                "html": "<p>We work with <b>${context.n}</b> suppliers from <i>all over the world</i>.</p><p><a href=\"/northwind/SUPPLIERS\">See them all</a></p>"
+            },
+            {
+                "widget": "display",
+                "title": "A key / value display with icons and formats",
+                "card": true,
+                "class": "md:col-span-6",
+                "display": "( $p := $read('northwind', 'PRODUCTS', 38); {'Product': $p.PRODUCT_NAME, 'Price': $p.UNIT_PRICE, 'In stock': $p.UNITS_IN_STOCK, 'Supplier': {'database': 'northwind', 'table': 'SUPPLIERS', 'pk': [$p.SUPPLIER_ID]}} )",
+                "schema": {
+                    "properties": {
+                        "Product": {
+                            "icon": "wine_bar"
+                        },
+                        "Price": {
+                            "icon": "sell",
+                            "format": "currency:USD"
+                        },
+                        "In stock": {
+                            "icon": "inventory"
+                        },
+                        "Supplier": {
+                            "icon": "factory"
+                        }
+                    }
+                }
+            },
+            {
+                "widget": "text",
+                "card": true,
+                "class": "md:col-span-6",
+                "style": {
+                    "borderLeft": "4px solid var(--primary)"
+                },
+                "icon": "format_quote",
+                "text": "Inline style works too, best with the theme variables: \"style\": {\"borderLeft\": \"4px solid var(--primary)\"}"
+            },
+            {
+                "widget": "text",
+                "title": "Admins only",
+                "roles": [
+                    "admin"
+                ],
+                "card": true,
+                "class": "md:col-span-6",
+                "icon": "lock",
+                "text": "Every widget takes roles (who sees it) and if (an expression)."
+            },
+            {
+                "widget": "text",
+                "title": "In dark mode only",
+                "if": "theme = 'dark'",
+                "card": true,
+                "class": "md:col-span-6",
+                "icon": "dark_mode",
+                "text": "Good evening!"
+            },
+            {
+                "widget": "expansion",
+                "text": "How this page works",
+                "class": "md:col-span-12",
+                "children": [
+                    {
+                        "widget": "markdown",
+                        "markdown": "- `card: true` puts any widget on a card, `title` heads it.\n- `hidden md:block` hides a widget on phones; `roles` and `if` hide it for users or situations (`if` sees `theme`, `breakpoint`, `user`, `roles`, `variable`).\n- **table** with `mode: mobile` is a list: `primaryText`, `secondaryText`, `tertiaryText` pick its columns.\n- **html**: HTML with `${...}` templates; the result of the `context` expression is `context` (`${context.n}`). **markdown**: text with images and links. **display**: an expression's result, `schema` adds icons and formats.\n- The look of the whole app - colors, font, corners, the login page - is `assets/theme.css` in the app folder. This app uses the platform's default."
+                    }
+                ]
+            }
+        ]
+    }
+}

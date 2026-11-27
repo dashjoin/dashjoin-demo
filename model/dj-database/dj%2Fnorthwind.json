@@ -12,108 +12,182 @@
         "/sql/northwind_data.sql"
     ],
     "tables": {
-        "EMPLOYEES": {
-            "instanceLayout": {
-                "widget": "page",
-                "children": [
-                    {
-                        "widget": "edit",
-                        "title": "Edit Record"
-                    },
-                    {
-                        "widget": "links",
-                        "title": "Related Records"
-                    },
-                    {
-                        "widget": "tree",
-                        "query": "orgchart",
-                        "database": "northwind",
-                        "title": "Org Chart"
-                    }
-                ]
-            },
-            "dj-label": "${LAST_NAME}"
-        },
         "CUSTOMERS": {
+            "dj-label": "${COMPANY_NAME}",
             "instanceLayout": {
                 "widget": "page",
                 "children": [
                     {
                         "widget": "edit",
-                        "title": "Edit Record"
+                        "title": "Customer",
+                        "class": "md:col-span-7"
                     },
                     {
                         "widget": "map",
-                        "display": "value.CITY & \", \" & value.COUNTRY"
+                        "title": "Address",
+                        "class": "md:col-span-5",
+                        "display": "{'points': [{'address': value.CITY & ', ' & value.COUNTRY, 'tooltip': value.COMPANY_NAME & ', ' & value.ADDRESS}], 'zoom': 11}"
+                    },
+                    {
+                        "widget": "table",
+                        "title": "Orders",
+                        "class": "md:col-span-12",
+                        "perPage": 5,
+                        "expression": "$all('northwind', 'ORDERS', null, null, 'ORDER_DATE', true, {'CUSTOMER_ID': pk[0]}).{'Order': {'database': 'northwind', 'table': 'ORDERS', 'pk': [ORDER_ID]}, 'Ordered': ORDER_DATE, 'Shipped': SHIPPED_DATE, 'Sales person': {'database': 'northwind', 'table': 'EMPLOYEES', 'pk': [EMPLOYEE_ID]}}"
                     },
                     {
                         "widget": "links",
-                        "title": "Related Records"
-                    },
-                    {
-                        "widget": "button",
-                        "text": "Email Customer",
-                        "print": "$string({\"from\":email, \"to\": \"info@\" & value.CUSTOMER_ID & \".com\", \"subject\": form.subject, \"body\": form.body})",
-                        "schema": {
-                            "type": "object",
-                            "properties": {
-                                "subject": {
-                                    "type": "string"
-                                },
-                                "body": {
-                                    "type": "string",
-                                    "widget": "textarea",
-                                    "style": {
-                                        "width": "300px",
-                                        "height": "100px"
-                                    }
-                                }
-                            }
-                        }
-                    },
-                    {
-                        "widget": "button",
-                        "text": "Check Address",
-                        "title": null,
-                        "print": "$call(\"address\", {\"street\": value.ADDRESS, \"postcode\": value.POSTAL_CODE, \"city\": value.CITY, \"country\": value.COUNTRY}).features.properties.formatted"
+                        "title": "Related records",
+                        "class": "md:col-span-12"
                     }
                 ]
             }
         },
-        "CITY": {
+        "ORDERS": {
+            "dj-label": "Order ${ORDER_ID}",
+            "before-create": "object.ORDER_DATE ? {} : {'setObject': $merge([object, {'ORDER_DATE': $substring($now(), 0, 10)}])}",
             "instanceLayout": {
                 "widget": "page",
                 "children": [
                     {
                         "widget": "edit",
-                        "title": "Edit Record",
-                        "schema": {
-                            "type": "object",
-                            "properties": {
-                                "ID": {
-                                    "readOnly": true,
-                                    "type": "number"
-                                },
-                                "NAME": {
-                                    "type": "string",
-                                    "widget": "textarea"
-                                },
-                                "STATE_ID": {
-                                    "type": "number"
+                        "title": "Order",
+                        "class": "md:col-span-6"
+                    },
+                    {
+                        "widget": "container",
+                        "title": "Invoice",
+                        "card": true,
+                        "class": "md:col-span-6",
+                        "children": [
+                            {
+                                "widget": "display",
+                                "display": "( $c := $read('northwind', 'CUSTOMERS', value.CUSTOMER_ID); {'Customer': $c.COMPANY_NAME & ', ' & $c.CITY, 'Total': $sum($all('northwind', 'ORDER_DETAILS', null, null, null, false, {'ORDER_ID': value.ORDER_ID}).(UNIT_PRICE * QUANTITY * (1 - DISCOUNT)))} )",
+                                "schema": {
+                                    "properties": {
+                                        "Customer": {
+                                            "icon": "store"
+                                        },
+                                        "Total": {
+                                            "icon": "payments",
+                                            "format": "currency:USD"
+                                        }
+                                    }
                                 }
+                            },
+                            {
+                                "widget": "table",
+                                "hideTableActions": true,
+                                "hideTablePagination": true,
+                                "columns": [
+                                    "Product",
+                                    "Quantity",
+                                    "Amount"
+                                ],
+                                "expression": "$all('northwind', 'ORDER_DETAILS', null, null, null, false, {'ORDER_ID': value.ORDER_ID}).{'Product': $read('northwind', 'PRODUCTS', PRODUCT_ID).PRODUCT_NAME, 'Quantity': QUANTITY, 'Amount': $round(UNIT_PRICE * QUANTITY * (1 - DISCOUNT), 2)}",
+                                "schema": {
+                                    "properties": {
+                                        "Amount": {
+                                            "format": "currency:USD"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "widget": "html",
+                                "html": "<button id=\"print-order\" style=\"background: var(--primary); color: var(--primary-foreground); border: 0; border-radius: var(--radius); padding: 0.5rem 1rem; font-weight: 500; text-transform: uppercase; cursor: pointer\">Print</button>",
+                                "script": "document.getElementById('print-order').onclick = () => window.print();"
                             }
-                        }
+                        ]
+                    },
+                    {
+                        "widget": "editRelated",
+                        "title": "Order lines",
+                        "class": "md:col-span-12",
+                        "prop": "dj/northwind/ORDER_DETAILS/ORDER_ID",
+                        "columns": [
+                            "PRODUCT_ID",
+                            "UNIT_PRICE",
+                            "QUANTITY",
+                            "DISCOUNT"
+                        ],
+                        "text": "Add line"
+                    },
+                    {
+                        "widget": "links",
+                        "title": "Related records",
+                        "class": "md:col-span-12"
                     }
                 ]
             }
         },
-        "US_CUSTOMERS": {
-            "properties": {
-                "CUSTOMER_ID": {
-                    "ref": "dj/northwind/CUSTOMERS/CUSTOMER_ID",
-                    "displayWith": "fk"
-                }
+        "PRODUCTS": {
+            "dj-label": "${PRODUCT_NAME}",
+            "instanceLayout": {
+                "widget": "page",
+                "children": [
+                    {
+                        "widget": "edit",
+                        "title": "Product",
+                        "class": "md:col-span-8"
+                    },
+                    {
+                        "widget": "product-label",
+                        "title": "Shelf label",
+                        "class": "md:col-span-4"
+                    },
+                    {
+                        "widget": "chart",
+                        "title": "Units sold per month",
+                        "class": "md:col-span-12",
+                        "chart": "bar",
+                        "database": "northwind",
+                        "query": "nw-product-sales",
+                        "arguments": "{'product': pk[0]}"
+                    },
+                    {
+                        "widget": "links",
+                        "title": "Related records",
+                        "class": "md:col-span-12"
+                    }
+                ]
             }
+        },
+        "EMPLOYEES": {
+            "dj-label": "${FIRST_NAME} ${LAST_NAME}",
+            "instanceLayout": {
+                "widget": "page",
+                "children": [
+                    {
+                        "widget": "edit",
+                        "title": "Employee",
+                        "class": "md:col-span-8"
+                    },
+                    {
+                        "widget": "tree",
+                        "title": "Reports",
+                        "card": true,
+                        "class": "md:col-span-4",
+                        "database": "northwind",
+                        "query": "orgchart",
+                        "arguments": "{'node': pk[0]}"
+                    },
+                    {
+                        "widget": "links",
+                        "title": "Related records",
+                        "class": "md:col-span-12"
+                    }
+                ]
+            }
+        },
+        "CATEGORIES": {
+            "dj-label": "${CATEGORY_NAME}"
+        },
+        "SUPPLIERS": {
+            "dj-label": "${COMPANY_NAME}"
+        },
+        "SHIPPERS": {
+            "dj-label": "${COMPANY_NAME}"
         }
     }
 }

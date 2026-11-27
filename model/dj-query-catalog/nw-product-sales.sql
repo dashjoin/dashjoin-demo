@@ -1,0 +1,9 @@
+-- units of one product sold per month
+SELECT
+  LEFT(CAST(o.ORDER_DATE AS VARCHAR), 7) AS "Month",
+  SUM(d.QUANTITY) AS "Units"
+FROM ORDER_DETAILS d
+JOIN ORDERS o ON o.ORDER_ID = d.ORDER_ID
+WHERE d.PRODUCT_ID = ${product}
+GROUP BY LEFT(CAST(o.ORDER_DATE AS VARCHAR), 7)
+ORDER BY 1

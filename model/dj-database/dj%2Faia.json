@@ -1,0 +1,6 @@
+{
+    "ID": "dj/aia",
+    "name": "aia",
+    "djClassName": "com.dashjoin.ai.KnowledgeBase",
+    "url": "http://localhost:8001"
+}
