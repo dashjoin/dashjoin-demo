@@ -4,6 +4,11 @@
         "widget": "page",
         "children": [
             {
+                "widget": "markdown",
+                "class": "md:col-span-12 callout",
+                "markdown": "home.intro"
+            },
+            {
                 "widget": "hero-kpis",
                 "heading": "Northwind Traders",
                 "subheading": "Two years of trading at a glance",
@@ -81,7 +86,7 @@
                 "children": [
                     {
                         "widget": "markdown",
-                        "markdown": "Northwind Traders sells food from 29 suppliers to 91 customers in 21 countries. Every page of this app is configuration in the app folder: JSON layouts, SQL and JSONata - plus three small React widgets. Each page ends with **How this page works**.\n\n| Page | Shows |\n|---|---|\n| Dashboard | a React widget (`hero-kpis`), charts, a table with links, a key / value display |\n| Customers | map, a click that sets a variable, a table that follows it, search in one table |\n| Orders | table filters, actions on selected rows, progress; the order page: edit, order lines, invoice, print |\n| Products | tabs per category, tables edited in place, a function, a write query; the product page: a widget with a library |\n| Team | org chart as tree, diagram and graph |\n| Sales | a form that filters a page, stacked charts, ad hoc analytics |\n| Price list | a REST service as a function, a library function with tests |\n| New order | a wizard (stepper), forms with references, a trigger that fills in the order date |\n| Customer service | form fields (files, photos, dictation, QR codes), dialogs |\n| Newsletter | a markdown editor with actions, an AI assistant |\n| Import | importing spreadsheets into the database, uploading files |\n| Kiosk | a full-screen page that refreshes itself, a widget with parameters |\n| Layout and style | the grid, cards, colors, lists, HTML, images |\n\nLanguages: English and German (the picker in the toolbar). The Admin section of the sidebar opens the database settings, the notebook, lint and the data model."
+                        "markdown": "Northwind Traders sells food from 29 suppliers to 91 customers in 21 countries. Every page of this app is configuration in the app folder: JSON layouts, SQL and JSONata - plus three small React widgets. Each page ends with **How this page works**.\n\n| Page | Shows |\n|---|---|\n| Dashboard | a React widget (`hero-kpis`), charts, a table with links, a key / value display |\n| Customers | map, a click that sets a variable, a table that follows it, search in one table |\n| Orders | table filters, actions on selected rows, progress; the order page: edit, order lines, invoice, print |\n| Products | tabs per category, tables edited in place, a function, a write query; the product page: a widget with a library |\n| Team | org chart as tree, diagram and graph |\n| Sales | a form that filters a page, stacked charts, ad hoc analytics |\n| Price list | a REST service as a function, a library function with tests |\n| New order | a wizard (stepper), forms with references, a trigger that fills in the order date |\n| Customer service | form fields (files, photos, dictation, QR codes), dialogs |\n| Newsletter | a markdown editor with actions, an AI assistant |\n| Import | importing spreadsheets into the database, uploading files |\n| Kiosk | a full-screen page that refreshes itself, a widget with parameters |\n| Layout and style | the grid, cards, colors, lists, HTML, images |\n\nThe **Reference** section of the sidebar has one page per topic with all its options - filters, form fields, dialogs, maps, trees, variables, languages, styling, the app frame, widgets using widgets.\n\nLanguages: English and German (the picker in the toolbar). The Admin section of the sidebar opens the database settings, the notebook, lint and the data model."
                     }
                 ]
             }

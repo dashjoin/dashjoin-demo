@@ -1,0 +1,59 @@
+{
+    "ID": "ref-variables",
+    "layout": {
+        "widget": "page",
+        "frame": {
+            "title": "Variables"
+        },
+        "onRender": "$setVariable('opened', $formatNumber($millis() % 100000, '#'))",
+        "children": [
+            {
+                "widget": "button",
+                "text": "Fuller's team",
+                "onClick": "$setVariable('manager', 2)",
+                "class": "md:col-span-3"
+            },
+            {
+                "widget": "button",
+                "text": "Buchanan's team",
+                "onClick": "$setVariable('manager', 5)",
+                "class": "md:col-span-3"
+            },
+            {
+                "widget": "text",
+                "text": "Manager: ${variable.manager}"
+            },
+            {
+                "widget": "text",
+                "text": "Set by the page's onRender when it opened: ${variable.opened}"
+            },
+            {
+                "widget": "table",
+                "title": "Direct reports",
+                "database": "northwind",
+                "query": "orgchart",
+                "arguments": "{\"node\": variable.manager}"
+            },
+            {
+                "widget": "markdown",
+                "markdown": "### Settings for the session\n\n`variable` starts as the tenant settings, and the UI reads the settings it uses through it: `homepage`, `sidenav-open`, `logo-url`, `logo-text` (and the classic style settings). `$setVariable` changes them for this browser session - e.g. a home page per role in the `on-login` expression: `$setVariable('homepage', 'sales' in roles ? '/page/sales' : '/page/Home')`."
+            },
+            {
+                "widget": "button",
+                "text": "Make this page my home",
+                "onClick": "$setVariable('homepage', '/page/ref-variables')",
+                "class": "md:col-span-3"
+            },
+            {
+                "widget": "button",
+                "text": "Home: back to the setting",
+                "onClick": "$setVariable('homepage', '/page/Home')",
+                "class": "md:col-span-3"
+            },
+            {
+                "widget": "text",
+                "text": "Home page for this session: ${variable.homepage}"
+            }
+        ]
+    }
+}

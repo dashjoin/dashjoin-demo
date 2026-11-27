@@ -1,0 +1,18 @@
+{
+    "ID": "ref-frame",
+    "layout": {
+        "widget": "page",
+        "frame": {
+            "sidebar": false,
+            "header": "dj-header",
+            "title": "Frame (${breakpoint})",
+            "tabTitle": "Frame example"
+        },
+        "children": [
+            {
+                "widget": "markdown",
+                "markdown": "## The app frame\n\nToolbar, sidebar and header are `config/widget` layouts: `dj-toolbar`, `dj-sidenav` and `dj-header` in `model/widget/`. The app's defaults are in `model/widget/dj-frame.json`; a page, `tableLayout`, `instanceLayout` or the `search` page changes them for itself with `\"frame\"` on its root:\n\n```json\n\"frame\": {\"sidebar\": false, \"header\": \"dj-header\", \"title\": \"Frame (${breakpoint})\", \"tabTitle\": \"Frame example\"}\n```\n\n- `toolbar`, `sidebar`, `header`: another widget's ID, or `false` to hide the region (this page has no sidebar - the menu button hides itself - but a header, which apps have only where they name one, as in the classic UI)\n- `sidebarOpen`: the sidebar is open when the app starts\n- `title`: the view's title, a `${...}` template; the header's `heading` shows it (resize the window)\n- `tabTitle`: the browser tab's title; the app's default in `dj-frame` is `${title} · Northwind`\n\nExpressions in every region see `view` (`page`, `table`, `record`, `search`), `title` and `crumbs`. A page without toolbar, sidebar and header takes the whole window: [full-screen page](/page/Kiosk)."
+            }
+        ]
+    }
+}

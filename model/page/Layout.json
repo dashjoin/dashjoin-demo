@@ -101,7 +101,7 @@
                 "card": true,
                 "class": "md:col-span-6",
                 "icon": "lock",
-                "text": "Every widget takes roles (who sees it) and if (an expression)."
+                "text": "layout.roles"
             },
             {
                 "widget": "text",
@@ -119,7 +119,7 @@
                 "children": [
                     {
                         "widget": "markdown",
-                        "markdown": "- `card: true` puts any widget on a card, `title` heads it.\n- `hidden md:block` hides a widget on phones; `roles` and `if` hide it for users or situations (`if` sees `theme`, `breakpoint`, `user`, `roles`, `variable`).\n- **table** with `mode: mobile` is a list: `primaryText`, `secondaryText`, `tertiaryText` pick its columns.\n- **html**: HTML with `${...}` templates; the result of the `context` expression is `context` (`${context.n}`). **markdown**: text with images and links. **display**: an expression's result, `schema` adds icons and formats.\n- The look of the whole app - colors, font, corners, the login page - is `assets/theme.css` in the app folder. This app uses the platform's default."
+                        "markdown": "- `card: true` puts any widget on a card, `title` heads it.\n- `hidden md:block` hides a widget on phones; `roles` and `if` hide it for users or situations (`if` sees `theme`, `breakpoint`, `user`, `roles`, `variable`).\n- **table** with `mode: mobile` is a list: `primaryText`, `secondaryText`, `tertiaryText` pick its columns.\n- **html**: HTML with `${...}` templates; the result of the `context` expression is `context` (`${context.n}`). **markdown**: text with images and links. **display**: an expression's result, `schema` adds icons and formats.\n- The look of the whole app - colors, font, corners, dark mode, the login page - is `assets/theme.css` in the app folder. More options: *Reference / Styling*."
                     }
                 ]
             }

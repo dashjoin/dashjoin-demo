@@ -13,7 +13,7 @@
             {
                 "widget": "text",
                 "class": "md:col-span-9 self-center text-muted-foreground",
-                "text": "Select orders to ship them or to remind the customer."
+                "text": "orders.hint"
             },
             {
                 "widget": "table",

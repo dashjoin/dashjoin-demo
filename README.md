@@ -52,10 +52,30 @@ Dashjoin.exe
 The frame: the sidebar is the widget `northwind-nav` ([model/widget/northwind-nav.json](model/widget/northwind-nav.json)),
 set for the whole app in `model/widget/dj-frame.json`. Its Admin section is visible to admins and every signed-in user (roles `admin` and `authenticated`), so visitors of the online demo can look behind the scenes.
 
+## Reference
+
+Next to the app, the **Reference** section of the sidebar has one page per topic that shows all
+options side by side, with short explanations - less of a story, more to look things up:
+
+| Page | Shows | File |
+|---|---|---|
+| Table filters | the filter syntax (equals, contains, compare, not equal, arrays) and what runs on the server | `model/page/ref-filters.json` |
+| Tables and lists | lists, tables edited in place (`onChange`, `onCreate`, `onDelete`), widgets repeated with `foreach` | `model/page/ref-tables.json` |
+| Forms | every form control: objects, maps, lists, dates, lookups, validation, files, dictation, QR codes, computed forms | `model/page/ref-forms.json` |
+| Dialogs and progress | `$dialog`, `$progress`, `$alert` / `$confirm` / `$prompt`, actions on selected rows, record keys | `model/page/ref-dialogs.json` |
+| Maps | points, popups, lines, areas, GeoJSON, countries, heat maps, clusters, map styles | `model/page/ref-maps.json` |
+| Trees | a recursive query, a recursive expression, a static tree | `model/page/ref-trees.json` |
+| Variables | widget communication, `onRender`, settings per session | `model/page/ref-variables.json` |
+| Languages | `${locale}`, `$translate()`, dates and numbers per language | `model/page/ref-i18n.json` |
+| Styling | grid, equal heights, responsive visibility, theme colors, own classes in `theme.css`, inline style, value formats | `model/page/ref-styling.json`, `assets/theme.css` |
+| App frame | toolbar, sidebar and header per page, titles | `model/page/ref-frame.json` |
+| Widgets in widgets | a React widget that renders built-in widgets and nested children | `model/page/ref-compose.json`, `model/widget/action-panel.{json,tsx}` |
+
 The login page is [assets/logincfg.json](assets/logincfg.json): a welcome text next to the sign-in
 form, in English and German. The German texts of the app are in
-[model/dj-config/de.json](model/dj-config/de.json). The look (colors, font, the login background)
-is the platform's default; an app changes it with its own `assets/theme.css`.
+[model/dj-config/de.json](model/dj-config/de.json). The look is
+[assets/theme.css](assets/theme.css): a copy of the platform's default (Material, as in the
+classic UI) plus dark mode and two classes of the app at its end.
 
 Each config record is one file named by its URL-encoded `ID`. A key `X-pointer` with value
 `suffix` loads field `X` from `<ID>.<suffix>`: that is how the SQL of the queries and the React

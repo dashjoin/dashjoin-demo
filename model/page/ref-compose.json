@@ -1,0 +1,39 @@
+{
+    "ID": "ref-compose",
+    "layout": {
+        "widget": "page",
+        "frame": {
+            "title": "Widgets in widgets"
+        },
+        "children": [
+            {
+                "widget": "markdown",
+                "markdown": "`action-panel` is a runtime React widget ([model/widget/action-panel.tsx](https://github.com/dashjoin/dashjoin-newui/blob/main/examples/model/widget/action-panel.tsx)). It renders built-in **button** widgets from its `actions`, a plain button with its own logic, and the **chart** this layout nests inside it."
+            },
+            {
+                "widget": "action-panel",
+                "title": "Employees",
+                "expression": "{ 'Employees': $count($all('northwind', 'EMPLOYEES')) }",
+                "actions": [
+                    {
+                        "text": "Platform version",
+                        "onClick": "$djVersion().version"
+                    },
+                    {
+                        "text": "Open the variables reference",
+                        "navigate": "\"/page/ref-variables\""
+                    }
+                ],
+                "children": [
+                    {
+                        "widget": "chart",
+                        "title": "Customers per country",
+                        "database": "northwind",
+                        "query": "group",
+                        "chart": "bar"
+                    }
+                ]
+            }
+        ]
+    }
+}

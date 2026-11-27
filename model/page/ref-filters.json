@@ -1,0 +1,106 @@
+{
+    "ID": "ref-filters",
+    "layout": {
+        "widget": "page",
+        "frame": {
+            "title": "Table filters"
+        },
+        "children": [
+            {
+                "widget": "markdown",
+                "markdown": "## Table filters\n\nEvery table has a **Filter** row (one input per column). Enter applies a filter, Esc clears it. All filters of a table must match.\n\n| Filter | Meaning |\n|---|---|\n| `Germany` | equals |\n| `~ land` | contains (ignoring case) |\n| `> 500`, `>= 500`, `< 1`, `<= 1` | compares - numbers as numbers, dates as dates |\n| `<> USA` (or `!= USA`) | not equal |\n\nDates and numbers can be typed the way the table shows them (`7/4/1996` in English, `4.7.1996` in German) - they are converted when the filter is applied. The tables below start with filters set in their layout (`\"filters\": {\"Country\": \"Germany\"}`); change or clear them to try your own.",
+                "class": "md:col-span-12"
+            },
+            {
+                "widget": "table",
+                "title": "Equals: Country = Germany",
+                "database": "northwind",
+                "query": "nw-orders",
+                "perPage": 5,
+                "filters": {
+                    "Country": "Germany"
+                },
+                "class": "md:col-span-6"
+            },
+            {
+                "widget": "table",
+                "title": "Contains: Country ~ land",
+                "database": "northwind",
+                "query": "nw-orders",
+                "perPage": 5,
+                "filters": {
+                    "Country": "~ land"
+                },
+                "class": "md:col-span-6"
+            },
+            {
+                "widget": "table",
+                "title": "Compare a number: Freight > 500",
+                "database": "northwind",
+                "query": "nw-orders",
+                "perPage": 5,
+                "filters": {
+                    "Freight": "> 500"
+                },
+                "class": "md:col-span-6"
+            },
+            {
+                "widget": "table",
+                "title": "Compare a date, combined: USA, ordered from May 1998",
+                "database": "northwind",
+                "query": "nw-orders",
+                "perPage": 5,
+                "filters": {
+                    "Country": "USA",
+                    "Ordered": ">= 1998-05-01"
+                },
+                "class": "md:col-span-6"
+            },
+            {
+                "widget": "table",
+                "title": "Not equal: Country <> USA, Freight < 1",
+                "database": "northwind",
+                "query": "nw-orders",
+                "perPage": 5,
+                "filters": {
+                    "Country": "<> USA",
+                    "Freight": "< 1"
+                },
+                "class": "md:col-span-6"
+            },
+            {
+                "widget": "table",
+                "title": "Arrays: tags contain \"admin\" (expression data)",
+                "expression": "[{\"user\": \"ann\", \"tags\": [\"admin\", \"sales\"]}, {\"user\": \"bob\", \"tags\": [\"sales\"]}, {\"user\": \"cid\", \"tags\": [\"admin\"]}, {\"user\": \"dan\", \"tags\": []}]",
+                "filters": {
+                    "tags": "admin"
+                },
+                "class": "md:col-span-6"
+            },
+            {
+                "widget": "markdown",
+                "class": "md:col-span-12",
+                "markdown": "### Database tables\n\nA table that shows a database table (a table page, or `\"database\"` + `\"table\"` in the layout) does not load the whole table: it asks the server for one page at a time. The server's table API (`/rest/database/crud/{database}/{table}`) can only filter by **equality**: its arguments are column = value pairs, joined with *and*. So:\n\n- **equality filters** (`Germany`) run on the server, together with sorting and paging - they work on tables of any size\n- **filters with an operator** (`~ text`, `> 100`, `<> USA`, ...) cannot be sent to the server. The table then reads up to 1000 rows (with the equality filters and the sort already applied by the server) and applies the operators in the browser. On tables with more rows than that the result can be incomplete; a note under the table says so.\n\nORDERS has 830 rows, so the example below is complete. Query results (the tables above) are always filtered in the browser - the query returns all of its rows anyway."
+            },
+            {
+                "widget": "table",
+                "title": "Database table ORDERS: SHIP_COUNTRY = Germany (server), FREIGHT > 100 (browser)",
+                "database": "northwind",
+                "table": "ORDERS",
+                "perPage": 5,
+                "columns": [
+                    "ORDER_ID",
+                    "CUSTOMER_ID",
+                    "SHIP_COUNTRY",
+                    "ORDER_DATE",
+                    "FREIGHT"
+                ],
+                "filters": {
+                    "SHIP_COUNTRY": "Germany",
+                    "FREIGHT": "> 100"
+                },
+                "class": "md:col-span-12"
+            }
+        ]
+    }
+}

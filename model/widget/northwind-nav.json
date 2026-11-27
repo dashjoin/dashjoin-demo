@@ -94,6 +94,77 @@
             },
             {
                 "widget": "text",
+                "text": "Reference",
+                "class": "px-2 pt-4 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+            },
+            {
+                "widget": "text",
+                "icon": "filter_alt",
+                "text": "Table filters",
+                "href": "/page/ref-filters"
+            },
+            {
+                "widget": "text",
+                "icon": "table_rows",
+                "text": "Tables and lists",
+                "href": "/page/ref-tables"
+            },
+            {
+                "widget": "text",
+                "icon": "dynamic_form",
+                "text": "Forms",
+                "href": "/page/ref-forms"
+            },
+            {
+                "widget": "text",
+                "icon": "chat",
+                "text": "Dialogs and progress",
+                "href": "/page/ref-dialogs"
+            },
+            {
+                "widget": "text",
+                "icon": "map",
+                "text": "Maps",
+                "href": "/page/ref-maps"
+            },
+            {
+                "widget": "text",
+                "icon": "account_tree",
+                "text": "Trees",
+                "href": "/page/ref-trees"
+            },
+            {
+                "widget": "text",
+                "icon": "sync_alt",
+                "text": "Variables",
+                "href": "/page/ref-variables"
+            },
+            {
+                "widget": "text",
+                "icon": "translate",
+                "text": "Languages",
+                "href": "/page/ref-i18n"
+            },
+            {
+                "widget": "text",
+                "icon": "brush",
+                "text": "Styling",
+                "href": "/page/ref-styling"
+            },
+            {
+                "widget": "text",
+                "icon": "web",
+                "text": "App frame",
+                "href": "/page/ref-frame"
+            },
+            {
+                "widget": "text",
+                "icon": "widgets",
+                "text": "Widgets in widgets",
+                "href": "/page/ref-compose"
+            },
+            {
+                "widget": "text",
                 "text": "Admin",
                 "class": "px-2 pt-4 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground",
                 "roles": [

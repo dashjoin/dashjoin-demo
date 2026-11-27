@@ -30,7 +30,7 @@
             },
             {
                 "widget": "chart",
-                "title": "Revenue per month and category in ${(variable.year ? variable.year : 1997)}",
+                "title": "sales.chart",
                 "class": "md:col-span-8",
                 "chart": "bar",
                 "expression": "$query('northwind', 'nw-sales', {'year': (variable.year ? variable.year : 1997), 'country': (variable.salesCountry ? variable.salesCountry : '')}).{'Category': Category, 'Month': Month, 'Revenue': Revenue}",

@@ -14,7 +14,7 @@
             },
             {
                 "widget": "diagram",
-                "title": "Org chart: connect a manager to an employee, or delete a line",
+                "title": "team.diagram",
                 "card": true,
                 "class": "md:col-span-8",
                 "nodes": "$all('northwind', 'EMPLOYEES').{'id': EMPLOYEE_ID, 'database': 'northwind', 'table': 'EMPLOYEES', 'data': {'label': FIRST_NAME & ' ' & LAST_NAME}}",
@@ -24,7 +24,7 @@
             },
             {
                 "widget": "graph",
-                "title": "The team as a graph: click a person to add their orders and territories",
+                "title": "team.graph",
                 "card": true,
                 "class": "md:col-span-12",
                 "nodes": "$all('northwind', 'EMPLOYEES').{'database': 'northwind', 'table': 'EMPLOYEES', 'pk': [EMPLOYEE_ID]}"

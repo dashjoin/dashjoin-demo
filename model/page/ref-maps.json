@@ -1,0 +1,90 @@
+{
+    "ID": "ref-maps",
+    "layout": {
+        "widget": "page",
+        "frame": {
+            "title": "Maps"
+        },
+        "children": [
+            {
+                "widget": "markdown",
+                "markdown": "## Maps\n\nThe `map` widget shows the points its `display` expression returns on OpenStreetMap: an address, `[lat, lon]`, a list of addresses, or `{center, zoom, points}` with points `{address | location, color, radius, tooltip, popup, href}`. Without `center` / `zoom` the map shows all points. A two-letter ISO country code is located from a built-in table, without the network; other addresses are looked up with OpenStreetMap's Nominatim - one per second, cached for the session.\n\nThe object form also takes `lines` (`{path: [[lat, lon], ...], color, weight}`), `areas` (polygons `{path}` or circles `{center, radius}` in meters), `fit` (`[[south, west], [north, east]]`, the area to show) and `tiles` (another map style: a URL or `{url, attribution, maxZoom}`). In dark mode the default map is shown dark.\n\nWith `database` / `query` (+ `arguments`) instead of `display`, the query's rows are the points: `lat` / `lon` or `address` columns, plus `color`, `radius`, `tooltip`, `href` - the other columns are the tooltip. A click runs `onClick` with the clicked item as `value` (a click on the map itself: `{lat, lon}`); here it sets `variable.country`, and the table follows.\n\nAlso: `geojson` (features from a spatial database, styled by their properties), `countries` (ISO codes colored by their value, with a legend), `heat` (a heat map), `cluster: true` (group nearby points), `legend`, `scale: true` and `locate: true` (a \"show my location\" button)."
+            },
+            {
+                "widget": "map",
+                "title": "Click a country: a query as the source",
+                "class": "md:col-span-7",
+                "database": "northwind",
+                "query": "nw-customer-countries",
+                "onClick": "$setVariable('country', value.Country)"
+            },
+            {
+                "widget": "table",
+                "title": "Customers in ${variable.country ? variable.country : '...'}",
+                "class": "md:col-span-5",
+                "expression": "variable.country ? $all('northwind', 'CUSTOMERS', null, null, 'COMPANY_NAME', false, {'COUNTRY': variable.country}).{'Customer': {'database': 'northwind', 'table': 'CUSTOMERS', 'pk': [CUSTOMER_ID]}, 'City': CITY} : []"
+            },
+            {
+                "widget": "map",
+                "title": "Offices (locations, popups with links)",
+                "class": "md:col-span-6",
+                "display": "{'points': [{'location': [53.55, 9.99], 'tooltip': 'Hamburg', 'popup': {'Office': 'Hamburg', 'Customer': {'database': 'northwind', 'table': 'CUSTOMERS', 'pk': ['ALFKI']}}}, {'location': [48.14, 11.58], 'tooltip': 'Munich', 'color': '#d32f2f', 'href': '/page/Home'}, {'location': [52.52, 13.40], 'tooltip': 'Berlin', 'radius': 16}]}"
+            },
+            {
+                "widget": "map",
+                "title": "Customers in the top 6 countries (addresses)",
+                "class": "md:col-span-6",
+                "display": "($c := $all('northwind', 'CUSTOMERS'){COUNTRY: $count(CUSTOMER_ID)}; $keys($c)^(>$lookup($c, $))[[0..5]].{'address': $, 'radius': 6 + $lookup($c, $), 'tooltip': $ & ': ' & $lookup($c, $) & ' customers'})"
+            },
+            {
+                "widget": "map",
+                "title": "ISO country codes (no lookup)",
+                "class": "md:col-span-6",
+                "display": "['DE', 'FR', 'US', 'BR', 'JP', 'AU', 'ZA'].{'address': $, 'tooltip': $}"
+            },
+            {
+                "widget": "map",
+                "title": "One customer (city and country of a record)",
+                "class": "md:col-span-6 h-[464px]",
+                "display": "($r := $read('northwind', 'CUSTOMERS', 'ALFKI'); {'points': [{'address': $r.CITY & ', ' & $r.COUNTRY, 'tooltip': $r.COMPANY_NAME, 'href': '/northwind/CUSTOMERS/ALFKI'}], 'zoom': 11})"
+            },
+            {
+                "widget": "map",
+                "title": "Lines and areas",
+                "class": "md:col-span-6",
+                "display": "{'points': [{'location': [53.55, 9.99], 'tooltip': 'Hamburg'}, {'location': [52.52, 13.40], 'tooltip': 'Berlin'}, {'location': [48.14, 11.58], 'tooltip': 'Munich'}], 'lines': [{'path': [[53.55, 9.99], [52.52, 13.40], [48.14, 11.58]], 'weight': 4, 'tooltip': 'Delivery route'}], 'areas': [{'center': [48.14, 11.58], 'radius': 60000, 'color': '#d32f2f', 'tooltip': 'Munich: next-day delivery'}, {'path': [[54.8, 8.6], [54.4, 11.2], [53.9, 10.9], [53.5, 8.5]], 'color': '#2e7d32', 'popup': {'Region': 'North', 'Manager': {'database': 'northwind', 'table': 'EMPLOYEES', 'pk': [2]}}}]}"
+            },
+            {
+                "widget": "map",
+                "title": "Another map style, a fixed area",
+                "class": "md:col-span-6",
+                "display": "{'fit': [[45.8, 5.9], [47.9, 10.5]], 'tiles': {'url': 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', 'attribution': 'Map data: &copy; OpenStreetMap contributors, SRTM | Map style: &copy; OpenTopoMap (CC-BY-SA)', 'maxZoom': 17}, 'points': [{'location': [46.95, 7.45], 'tooltip': 'Bern'}]}"
+            },
+            {
+                "widget": "map",
+                "title": "GeoJSON (e.g. from PostGIS)",
+                "class": "md:col-span-6",
+                "display": "{'geojson': {'type': 'FeatureCollection', 'features': [{'type': 'Feature', 'properties': {'tooltip': 'Speicherstadt', 'color': '#6a1b9a', 'popup': {'District': 'Speicherstadt', 'Warehouses': 17}}, 'geometry': {'type': 'Polygon', 'coordinates': [[[9.983, 53.5445], [10.003, 53.5445], [10.005, 53.5405], [9.985, 53.5395], [9.983, 53.5445]]]}}, {'type': 'Feature', 'properties': {'tooltip': 'Harbour ferry', 'color': '#00838f'}, 'geometry': {'type': 'LineString', 'coordinates': [[9.966, 53.5455], [9.98, 53.544], [9.995, 53.5435], [10.01, 53.5425]]}}, {'type': 'Feature', 'properties': {'tooltip': 'Elbphilharmonie', 'radius': 9, 'href': '/page/Home'}, 'geometry': {'type': 'Point', 'coordinates': [9.9842, 53.5413]}}]}}"
+            },
+            {
+                "widget": "map",
+                "title": "Countries colored by customers (click one)",
+                "class": "md:col-span-6",
+                "display": "{'countries': $query('northwind', 'nw-customer-countries').{'country': address, 'value': Customers, 'Country': Country}, 'scale': true}",
+                "onClick": "$setVariable('country', value.Country)"
+            },
+            {
+                "widget": "map",
+                "title": "Heat map",
+                "class": "md:col-span-6",
+                "display": "{'heat': {'points': [[53.55, 9.99, 8], [53.56, 10.02, 5], [52.52, 13.40, 10], [52.50, 13.35, 6], [48.14, 11.58, 9], [48.10, 11.60, 4], [50.94, 6.96, 7], [50.11, 8.68, 6], [51.34, 12.37, 3], [49.45, 11.08, 4]], 'radius': 30}, 'legend': [{'color': '#ff0000', 'text': 'many orders'}, {'color': '#0000ff', 'text': 'few orders'}]}"
+            },
+            {
+                "widget": "map",
+                "title": "200 points, clustered; scale, legend, my location",
+                "class": "md:col-span-6",
+                "display": "{'cluster': true, 'scale': true, 'locate': true, 'points': [0..199].{'location': [47.6 + ($ * 37 % 70) / 10, 6.2 + ($ * 53 % 85) / 10], 'tooltip': 'Point ' & $, 'color': $ % 3 = 0 ? '#d32f2f' : '#1976d2'}, 'legend': [{'color': '#d32f2f', 'text': 'every third'}, {'color': '#1976d2', 'text': 'the others'}]}"
+            }
+        ]
+    }
+}

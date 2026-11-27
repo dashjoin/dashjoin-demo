@@ -1,0 +1,94 @@
+{
+    "ID": "ref-dialogs",
+    "layout": {
+        "widget": "page",
+        "frame": {
+            "title": "Dialogs and progress"
+        },
+        "children": [
+            {
+                "widget": "markdown",
+                "class": "md:col-span-12",
+                "markdown": "## Dialogs and progress\n\nClient actions in button expressions. `$dialog({title, message, alert, schema, value, buttons})` shows a modal dialog with an optional form (a JSON Schema, like a button's form, pre-filled with `value`) and returns the answer to the expression: undefined when it is closed, the form's values for a button with `\"submit\": true`, the button's value for any other button. `$progress('message')` shows a spinner, `$progress({message, detail, value, max})` a bar when `value` is set (how far of `max`, default 100: e.g. `{'value': $i, 'max': $count(rows)}`) and `detail` as a second line (e.g. the current item), until `$progress()` or the end of the expression. `$alert`, `$confirm` and `$prompt` use the same dialog."
+            },
+            {
+                "widget": "button",
+                "text": "Send a message",
+                "icon": "mail",
+                "class": "md:col-span-4",
+                "onClick": "($m := $dialog({'title': 'Send Message', 'message': 'Please enter your message', 'alert': 'info', 'schema': {'type': 'object', 'required': ['to'], 'properties': {'to': {'type': 'string', 'title': 'To', 'format': 'email'}, 'content': {'type': 'string', 'title': 'Message', 'widget': 'textarea'}}}, 'buttons': ['Cancel', {'label': 'Send', 'submit': true}]}); $m.to ? 'To ' & $m.to & ': ' & $m.content : 'Cancelled')"
+            },
+            {
+                "widget": "button",
+                "text": "Choose a button",
+                "icon": "rule",
+                "class": "md:col-span-4",
+                "onClick": "$dialog({'title': 'Shipping', 'message': 'How should the order be shipped?', 'buttons': [{'label': 'Speedy Express', 'value': 1}, {'label': 'United Package', 'value': 2}, {'label': 'Federal Shipping', 'value': 3}]})"
+            },
+            {
+                "widget": "button",
+                "text": "Dialog with a form",
+                "icon": "edit_note",
+                "class": "md:col-span-4",
+                "onClick": "$dialog({'title': 'New customer', 'schema': {'type': 'object', 'required': ['name'], 'properties': {'name': {'type': 'string', 'title': 'Company'}, 'country': {'type': 'string', 'title': 'Country', 'enum': ['Germany', 'France', 'USA']}, 'since': {'type': 'string', 'title': 'Customer since', 'widget': 'date'}}}, 'value': {'country': 'Germany'}, 'buttons': ['Cancel', {'label': 'Save', 'submit': true}]})"
+            },
+            {
+                "widget": "button",
+                "text": "Progress (spinner)",
+                "icon": "hourglass_empty",
+                "class": "md:col-span-4",
+                "onClick": "($progress('Working...'); $sleep(2000); 'Done')"
+            },
+            {
+                "widget": "button",
+                "text": "Progress (bar with value)",
+                "icon": "linear_scale",
+                "class": "md:col-span-4",
+                "onClick": "($orders := ['10248', '10249', '10250', '10251', '10252', '10253']; $map($orders, function($o, $i) { ($progress({'message': 'Copying orders', 'detail': 'Order ' & $o, 'value': $i + 1, 'max': $count($orders)}); $sleep(400)) }); 'Copied')"
+            },
+            {
+                "widget": "button",
+                "text": "Alert, confirm, prompt",
+                "icon": "chat",
+                "class": "md:col-span-4",
+                "onClick": "($name := $prompt('What is your name?'); $name and $confirm('Greet ' & $name & '?') ? $alert('Hello ' & $name) : 'Not greeted')"
+            },
+            {
+                "widget": "button",
+                "text": "Open a record",
+                "icon": "open_in_new",
+                "class": "md:col-span-4",
+                "onClick": "$navigate({'database': 'northwind', 'table': 'ORDER_DETAILS', 'pk': [10248, 11]})"
+            },
+            {
+                "widget": "display",
+                "title": "Record keys",
+                "class": "md:col-span-8",
+                "display": "($pk := [10248, 11]; {'Order detail': {'database': 'northwind', 'table': 'ORDER_DETAILS', 'pk': $pk}, 'Quantity': $read('northwind', 'ORDER_DETAILS', $pk).QUANTITY})"
+            },
+            {
+                "widget": "table",
+                "title": "Actions on selected rows",
+                "class": "md:col-span-12",
+                "database": "northwind",
+                "query": "nw-top-customers",
+                "actions": {
+                    "Show selection": "$alert('Selected: ' & $join(selected.Customer, ', '))",
+                    "Total revenue": "'$ ' & $formatNumber($sum(selected.Revenue), '#,##0')"
+                },
+                "schema": {
+                    "properties": {
+                        "Revenue": {
+                            "format": "currency:USD:0"
+                        }
+                    }
+                }
+            },
+            {
+                "widget": "markdown",
+                "class": "md:col-span-12",
+                "markdown": "A table's `actions` work on the selected rows: label and expression, the rows are `selected`. A database table offers delete by itself; for a query, deleting is an action too, e.g. `$confirm('Delete?') ? selected.$delete('config', 'dj-function', ID)`.\n\nA record's key is `pk`, always an array with the values of the key columns: `{database, table, pk}` is a link to the record (as in query results), `$navigate` opens it, and the record functions take it as is, e.g. `$read('northwind', 'ORDER_DETAILS', [10248, 11])`. On a record page, `pk` is the key of the record shown."
+            }
+        ]
+    }
+}

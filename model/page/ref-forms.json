@@ -1,0 +1,278 @@
+{
+    "ID": "ref-forms",
+    "layout": {
+        "widget": "page",
+        "frame": {
+            "title": "Forms"
+        },
+        "children": [
+            {
+                "widget": "markdown",
+                "markdown": "## Structured form fields\n\nForms (button, variable, create, edit) pick a control by the JSON Schema's shape: an object with `properties` becomes a group of fields, a map (`additionalProperties`) key / value rows, an array of strings chips, an array of objects a list of items. Dates use the browser's pickers (`widget` date / datetime / time, or `format` date / date-time / time; datetimes are stored in UTC), the first of `examples` is the placeholder. Values are checked against `required`, `pattern`, `minLength` / `maxLength`, `minimum` / `maximum`, `format` email / uri and `minItems` / `maxItems`; missing required values are flagged when you run the form. A `ref` (`\"ref\": \"dj/northwind/EMPLOYEES/EMPLOYEE_ID\"`, on the property or on `items` for an array of keys) shows the referenced records' labels and offers them while typing; a text that is no label is taken as the key. Up to two levels are shown as controls; deeper values, or schemas without that information, are JSON text. **Run** shows the form's value.\n\nThe second form has the device fields: `file` (the text, JSON parsed), `binary file` (a data URL), `... with metadata` (`{name, lastModified, size, type, value}`), with `multiple`, `accept`, `capture` and `limit` (MB); `voice` adds dictation (where the browser supports speech recognition), `qrcode` a camera scan. `onScan` on the button adds a scan icon: the expression gets the code as `scanned` and its result fills the form - the medication plan form parses the XML of a German *Bundeseinheitlicher Medikationsplan* with `$parseXml` and maps it to its fields. A button's `expression` gives the form's initial values, `schemaExpression` computes the form, `deleteConfirmation` asks before running; an `icon` without `text` makes an icon button (named by `tooltip`).",
+                "class": "md:col-span-12"
+            },
+            {
+                "widget": "button",
+                "title": "Order",
+                "text": "Run",
+                "class": "md:col-span-12",
+                "schema": {
+                    "type": "object",
+                    "required": [
+                        "customer"
+                    ],
+                    "properties": {
+                        "customer": {
+                            "type": "string",
+                            "title": "Customer (required, 5 capitals)",
+                            "pattern": "^[A-Z]{5}$",
+                            "examples": [
+                                "ALFKI",
+                                "VINET"
+                            ]
+                        },
+                        "contact": {
+                            "type": "string",
+                            "title": "Contact (format email)",
+                            "format": "email"
+                        },
+                        "express": {
+                            "type": "boolean",
+                            "title": "Express"
+                        },
+                        "salesRep": {
+                            "type": "integer",
+                            "title": "Sales rep (foreign key)",
+                            "ref": "dj/northwind/EMPLOYEES/EMPLOYEE_ID"
+                        },
+                        "team": {
+                            "type": "array",
+                            "title": "Team (array of foreign keys)",
+                            "items": {
+                                "type": "integer",
+                                "ref": "dj/northwind/EMPLOYEES/EMPLOYEE_ID"
+                            }
+                        },
+                        "deliveryDate": {
+                            "type": "string",
+                            "title": "Delivery date (widget date)",
+                            "widget": "date"
+                        },
+                        "pickup": {
+                            "type": "string",
+                            "title": "Pickup (format date-time)",
+                            "format": "date-time"
+                        },
+                        "window": {
+                            "type": "string",
+                            "title": "Time window (widget time)",
+                            "widget": "time"
+                        },
+                        "tags": {
+                            "type": "array",
+                            "title": "Tags (array of strings)",
+                            "items": {
+                                "type": "string"
+                            },
+                            "examples": [
+                                "urgent",
+                                "gift",
+                                "wholesale"
+                            ]
+                        },
+                        "address": {
+                            "type": "object",
+                            "title": "Address (object)",
+                            "properties": {
+                                "street": {
+                                    "type": "string",
+                                    "title": "Street"
+                                },
+                                "city": {
+                                    "type": "string",
+                                    "title": "City"
+                                },
+                                "country": {
+                                    "type": "string",
+                                    "title": "Country",
+                                    "widget": "select",
+                                    "options": "['Germany', 'France', 'USA']"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "type": "object",
+                            "title": "Headers (map of strings)",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        },
+                        "items": {
+                            "type": "array",
+                            "title": "Items (array of objects)",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "product": {
+                                        "type": "string",
+                                        "title": "Product"
+                                    },
+                                    "quantity": {
+                                        "type": "integer",
+                                        "title": "Quantity (at least 1)",
+                                        "minimum": 1
+                                    },
+                                    "options": {
+                                        "type": "array",
+                                        "title": "Options",
+                                        "items": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "parameters": {
+                            "type": "object",
+                            "title": "Parameters (map of objects)",
+                            "additionalProperties": {
+                                "type": "object",
+                                "properties": {
+                                    "type": {
+                                        "type": "string",
+                                        "title": "Type",
+                                        "widget": "select",
+                                        "options": "['string', 'number', 'boolean']"
+                                    },
+                                    "required": {
+                                        "type": "boolean",
+                                        "title": "Required"
+                                    }
+                                }
+                            }
+                        },
+                        "extra": {
+                            "type": "object",
+                            "title": "Extra (free-form: JSON)"
+                        }
+                    }
+                },
+                "onClick": "form"
+            },
+            {
+                "widget": "button",
+                "title": "Files, dictation, scanning",
+                "text": "Run",
+                "class": "md:col-span-12",
+                "onScan": "{ 'code': scanned }",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "config": {
+                            "type": "string",
+                            "title": "JSON or text file (widget file)",
+                            "widget": "file",
+                            "accept": ".json,.txt,.csv"
+                        },
+                        "photo": {
+                            "type": "object",
+                            "title": "Photo, at most 2 MB (binary file with metadata)",
+                            "widget": "binary file with metadata",
+                            "accept": "image/*",
+                            "capture": "environment",
+                            "limit": 2
+                        },
+                        "attachments": {
+                            "type": "array",
+                            "title": "Attachments (multiple)",
+                            "widget": "file with metadata",
+                            "multiple": true
+                        },
+                        "note": {
+                            "type": "string",
+                            "title": "Note (widget voice)",
+                            "widget": "voice",
+                            "multiline": true,
+                            "class": "col-span-12"
+                        },
+                        "code": {
+                            "type": "string",
+                            "title": "Code (widget qrcode)",
+                            "widget": "qrcode"
+                        }
+                    }
+                },
+                "onClick": "$merge([form, form.photo ? { 'photo': $merge([form.photo, { 'value': $substring(form.photo.value, 0, 40) & '...' }]) } : {}])"
+            },
+            {
+                "widget": "button",
+                "title": "Medication plan (onScan post-processing)",
+                "text": "Run",
+                "class": "md:col-span-12",
+                "onScan": "($mp := $parseXml(scanned, ['M']).MP; { 'patient': $mp.P.g & ' ' & $mp.P.f, 'birthDate': $replace($mp.P.b, /(\\d{4})(\\d{2})(\\d{2})/, '$1-$2-$3'), 'doctor': $mp.A.n, 'medications': [$mp.S.M.{ 'pzn': p, 'dose': m & '-' & d & '-' & a & '-' & z, 'note': i, 'reason': r }] })",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "patient": {
+                            "type": "string",
+                            "title": "Patient"
+                        },
+                        "birthDate": {
+                            "type": "string",
+                            "title": "Born",
+                            "widget": "date"
+                        },
+                        "doctor": {
+                            "type": "string",
+                            "title": "Issued by",
+                            "class": "col-span-12"
+                        },
+                        "medications": {
+                            "type": "array",
+                            "title": "Medications",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "pzn": {
+                                        "type": "string",
+                                        "title": "PZN"
+                                    },
+                                    "dose": {
+                                        "type": "string",
+                                        "title": "Morning-noon-evening-night"
+                                    },
+                                    "note": {
+                                        "type": "string",
+                                        "title": "Note"
+                                    },
+                                    "reason": {
+                                        "type": "string",
+                                        "title": "Reason"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "onClick": "form"
+            },
+            {
+                "widget": "button",
+                "title": "Computed form, initial values, confirmation",
+                "text": "Run",
+                "class": "md:col-span-10",
+                "schemaExpression": "{ 'type': 'object', 'required': ['name'], 'properties': $merge(['name', 'city', 'country'].{ $: { 'type': 'string', 'title': $uppercase($substring($, 0, 1)) & $substring($, 1) } }) }",
+                "expression": "{ 'name': user, 'city': 'Berlin', 'country': 'Germany' }",
+                "deleteConfirmation": "Run with these values?",
+                "onClick": "form"
+            },
+            {
+                "widget": "button",
+                "tooltip": "Celebrate",
+                "class": "md:col-span-2",
+                "icon": "celebration",
+                "onClick": "'An icon without text is an icon button; its title names it'"
+            }
+        ]
+    }
+}

@@ -45,7 +45,7 @@
             },
             {
                 "widget": "table",
-                "title": "Prices in ${variable.currency ? variable.currency : 'EUR'}, with volume discount",
+                "title": "pricelist.table",
                 "class": "md:col-span-12",
                 "perPage": 10,
                 "expression": "( $c := variable.currency ? variable.currency : 'EUR'; $rate := $lookup($call('exchange-rates', {'to': $c}).rates, $c); $discount := $use('discount') ~> $eval; $all('northwind', 'PRODUCTS', null, null, 'PRODUCT_NAME', false, {'DISCONTINUED': 0}).( $p := UNIT_PRICE * $rate; {'Product': {'database': 'northwind', 'table': 'PRODUCTS', 'pk': [PRODUCT_ID]}, 'Unit': QUANTITY_PER_UNIT, 'Price': $round($p, 2), '10 units': $round($discount($p * 10), 2), '100 units': $round($discount($p * 100), 2)} ) )"

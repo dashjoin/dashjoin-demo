@@ -33,7 +33,7 @@
                     {
                         "widget": "markdown",
                         "class": "md:col-span-7",
-                        "markdown": "## Welcome to Northwind Traders\n\nCustomers, orders and products of a small food trading company - an app built entirely from configuration with Dashjoin.\n\n![Northwind](/assets/images/northwind.svg)"
+                        "markdown": "login.welcome"
                     },
                     {
                         "widget": "container",
@@ -147,8 +147,11 @@
     },
     "favicon": "/assets/images/favicon.svg",
     "i18n": {
+        "en": {
+            "login.welcome": "## Welcome to Northwind Traders\n\nCustomers, orders and products of a small food trading company - an app built entirely from configuration with Dashjoin.\n\n![Northwind](/assets/images/northwind.svg)"
+        },
         "de": {
-            "## Welcome to Northwind Traders\n\nCustomers, orders and products of a small food trading company - an app built entirely from configuration with Dashjoin.\n\n![Northwind](/assets/images/northwind.svg)": "## Willkommen bei Northwind Traders\n\nKunden, Bestellungen und Produkte eines kleinen Lebensmittelhändlers - eine App, die ganz aus Konfiguration mit Dashjoin gebaut ist.\n\n![Northwind](/assets/images/northwind.svg)"
+            "login.welcome": "## Willkommen bei Northwind Traders\n\nKunden, Bestellungen und Produkte eines kleinen Lebensmittelhändlers - eine App, die ganz aus Konfiguration mit Dashjoin gebaut ist.\n\n![Northwind](/assets/images/northwind.svg)"
         }
     }
 }

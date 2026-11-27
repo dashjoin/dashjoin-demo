@@ -1,0 +1,129 @@
+{
+    "ID": "ref-tables",
+    "layout": {
+        "widget": "page",
+        "frame": {
+            "title": "Tables and lists"
+        },
+        "children": [
+            {
+                "widget": "markdown",
+                "class": "md:col-span-12 mt-4",
+                "markdown": "### Lists\n\n`mode`: `mobile` always shows a list, `auto` a list on phones and a table elsewhere; `primaryText`, `secondaryText`, `tertiaryText` and `leftIcon` pick the columns."
+            },
+            {
+                "widget": "table",
+                "title": "Employees (always a list)",
+                "database": "northwind",
+                "table": "EMPLOYEES",
+                "mode": "mobile",
+                "secondaryText": "TITLE",
+                "tertiaryText": "CITY",
+                "class": "md:col-span-6"
+            },
+            {
+                "widget": "table",
+                "title": "Folders (a list on phones, else a table)",
+                "expression": "[{'icon': 'inbox', 'folder': 'Inbox', 'unread': 3}, {'icon': 'send', 'folder': 'Sent', 'unread': 0}, {'icon': 'delete', 'folder': 'Trash', 'unread': 12}]",
+                "mode": "auto",
+                "primaryText": "folder",
+                "secondaryText": "unread",
+                "leftIcon": "icon",
+                "class": "md:col-span-6"
+            },
+            {
+                "widget": "markdown",
+                "class": "md:col-span-12 mt-4",
+                "markdown": "### Edited in place\n\nClick a cell; arrows / Tab move, Enter or typing edits, Escape cancels. A database table saves by itself; an expression table saves with `onChange`, adds rows with `onCreate` and removes them with `onDelete`."
+            },
+            {
+                "widget": "table",
+                "title": "Products: a database table edited in place (arrows / Tab move, Enter or typing edits, Escape cancels)",
+                "card": true,
+                "database": "northwind",
+                "table": "PRODUCTS",
+                "editable": true,
+                "columns": [
+                    "PRODUCT_ID",
+                    "PRODUCT_NAME",
+                    "CATEGORY_ID",
+                    "QUANTITY_PER_UNIT",
+                    "UNIT_PRICE",
+                    "UNITS_IN_STOCK",
+                    "DISCONTINUED"
+                ],
+                "schema": {
+                    "properties": {
+                        "DISCONTINUED": {
+                            "type": "boolean"
+                        }
+                    }
+                }
+            },
+            {
+                "widget": "table",
+                "title": "An expression table edited in place: onChange saves, onCreate / onDelete add and remove rows; the schema gives titles, types, the key and the category reference",
+                "card": true,
+                "expression": "$all('northwind', 'PRODUCTS')",
+                "editable": true,
+                "columns": [
+                    "PRODUCT_NAME",
+                    "CATEGORY_ID",
+                    "UNIT_PRICE",
+                    "UNITS_IN_STOCK",
+                    "DISCONTINUED"
+                ],
+                "schema": {
+                    "properties": {
+                        "PRODUCT_ID": {
+                            "pkpos": 0
+                        },
+                        "PRODUCT_NAME": {
+                            "title": "Product"
+                        },
+                        "CATEGORY_ID": {
+                            "title": "Category",
+                            "type": "number",
+                            "ref": "dj/northwind/CATEGORIES/CATEGORY_ID"
+                        },
+                        "UNIT_PRICE": {
+                            "title": "Price",
+                            "type": "number"
+                        },
+                        "UNITS_IN_STOCK": {
+                            "title": "In stock",
+                            "type": "number"
+                        },
+                        "DISCONTINUED": {
+                            "title": "Discontinued",
+                            "type": "boolean"
+                        }
+                    }
+                },
+                "onChange": "$update('northwind', 'PRODUCTS', id, updatedRow)",
+                "onCreate": "$create('northwind', 'PRODUCTS', {'PRODUCT_ID': $max($all('northwind', 'PRODUCTS').PRODUCT_ID) + 1, 'PRODUCT_NAME': 'New product', 'DISCONTINUED': 0})",
+                "onDelete": "$delete('northwind', 'PRODUCTS', id)"
+            },
+            {
+                "widget": "markdown",
+                "class": "md:col-span-12 mt-4",
+                "markdown": "### Repeated widgets\n\nA **container** with `foreach` repeats its children for every item of the expression; inside, the item is `value`. `itemsClass` lays the repeated items out (here a grid of two columns). In the layout editor the children show once, with the first item."
+            },
+            {
+                "widget": "container",
+                "foreach": "$all('northwind', 'CATEGORIES', null, 4, 'CATEGORY_NAME')",
+                "itemsClass": "grid gap-4 md:grid-cols-2",
+                "children": [
+                    {
+                        "widget": "table",
+                        "title": "${value.CATEGORY_NAME}",
+                        "expression": "$all('northwind', 'PRODUCTS', null, null, 'PRODUCT_NAME', false, {'CATEGORY_ID': value.CATEGORY_ID}).{'Product': PRODUCT_NAME, 'Price': UNIT_PRICE}",
+                        "mode": "mobile",
+                        "perPage": 3,
+                        "secondaryText": "Price"
+                    }
+                ]
+            }
+        ]
+    }
+}

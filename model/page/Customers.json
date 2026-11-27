@@ -27,7 +27,7 @@
             },
             {
                 "widget": "table",
-                "title": "Customers in ${variable.country ? variable.country : 'Germany'}",
+                "title": "customers.table",
                 "class": "md:col-span-5",
                 "perPage": 8,
                 "expression": "$all('northwind', 'CUSTOMERS', null, null, 'COMPANY_NAME', false, {'COUNTRY': variable.country ? variable.country : 'Germany'}).{'Customer': {'database': 'northwind', 'table': 'CUSTOMERS', 'pk': [CUSTOMER_ID]}, 'City': CITY, 'Contact': CONTACT_NAME}"
