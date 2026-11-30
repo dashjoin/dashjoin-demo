@@ -1,0 +1,260 @@
+{
+    "ID": "ref-styling",
+    "layout": {
+        "widget": "page",
+        "frame": {
+            "title": "Styling"
+        },
+        "children": [
+            {
+                "widget": "markdown",
+                "markdown": "Three ways to style a layout, from most to least preferred:\n\n1. **`class`** on any widget: Tailwind classes from the always-available set (grid, spacing, text, token colors, borders - see `@source inline` in the UI's `index.css`)\n2. **the app's `assets/theme.css`**: your own classes and anything else CSS can do\n3. **`style`** on a widget: inline CSS for one-off cases\n\nColors always come from tokens (`bg-primary`, `var(--primary)`), so dark mode and the app theme keep working."
+            },
+            {
+                "widget": "markdown",
+                "markdown": "### 1. Grid: `md:col-span-N`\nWidgets share a row from medium screens up; on phones each takes the full width.",
+                "class": "mt-4"
+            },
+            {
+                "widget": "markdown",
+                "markdown": "`md:col-span-4`",
+                "card": true,
+                "class": "md:col-span-4"
+            },
+            {
+                "widget": "markdown",
+                "markdown": "`md:col-span-4`",
+                "card": true,
+                "class": "md:col-span-4"
+            },
+            {
+                "widget": "markdown",
+                "markdown": "`md:col-span-4`",
+                "card": true,
+                "class": "md:col-span-4"
+            },
+            {
+                "widget": "markdown",
+                "markdown": "`md:col-span-8`",
+                "card": true,
+                "class": "md:col-span-8"
+            },
+            {
+                "widget": "markdown",
+                "markdown": "`md:col-span-4`",
+                "card": true,
+                "class": "md:col-span-4"
+            },
+            {
+                "widget": "markdown",
+                "markdown": "### 2. Equal height\nCards in one row end at the same height - no extra class needed.",
+                "class": "mt-4"
+            },
+            {
+                "widget": "markdown",
+                "title": "Short",
+                "markdown": "One line.",
+                "card": true,
+                "class": "md:col-span-6"
+            },
+            {
+                "widget": "markdown",
+                "title": "Long",
+                "markdown": "Several lines of text, so this card is taller than its neighbour. Its neighbour still ends at the same height.",
+                "card": true,
+                "class": "md:col-span-6"
+            },
+            {
+                "widget": "markdown",
+                "markdown": "### 3. Responsive visibility\nResize the window: one of these two is shown.",
+                "class": "mt-4"
+            },
+            {
+                "widget": "markdown",
+                "markdown": "Shown on **wide** screens only: `hidden md:block`",
+                "card": true,
+                "class": "hidden md:block"
+            },
+            {
+                "widget": "markdown",
+                "markdown": "Shown on **narrow** screens only: `md:hidden`",
+                "card": true,
+                "class": "md:hidden"
+            },
+            {
+                "widget": "markdown",
+                "markdown": "### 4. Token colors\nBackground / text classes from the theme's tokens - they follow the theme and dark mode.",
+                "class": "mt-4"
+            },
+            {
+                "widget": "html",
+                "html": "<div class=\"flex flex-wrap gap-2\"><span class=\"bg-primary text-primary-foreground rounded-md px-3 py-1\">bg-primary</span><span class=\"bg-accent text-foreground rounded-md px-3 py-1\">bg-accent</span><span class=\"bg-muted text-muted-foreground rounded-md px-3 py-1\">bg-muted</span><span class=\"bg-card text-foreground border rounded-md px-3 py-1\">bg-card + border</span><span class=\"bg-destructive text-primary-foreground rounded-md px-3 py-1\">bg-destructive</span></div>"
+            },
+            {
+                "widget": "markdown",
+                "markdown": "### 5. Spacing, borders, shadows, text\nThe markdown and text widgets set their own text size, so size classes (`text-lg`) don't apply to them; colors, case and spacing do.",
+                "class": "mt-4"
+            },
+            {
+                "widget": "markdown",
+                "markdown": "A panel made of classes only: `border rounded-xl p-6 bg-card shadow-sm`",
+                "class": "md:col-span-6 border rounded-xl p-6 bg-card shadow-sm"
+            },
+            {
+                "widget": "markdown",
+                "markdown": "Muted and uppercase: `uppercase tracking-wide text-muted-foreground p-6`",
+                "class": "md:col-span-6 uppercase tracking-wide text-muted-foreground p-6"
+            },
+            {
+                "widget": "markdown",
+                "markdown": "### 6. Your own classes in `assets/theme.css`\nFor anything outside the always-available set. `theme.css` defines `.callout` and `.brand-bg`:",
+                "class": "mt-4"
+            },
+            {
+                "widget": "markdown",
+                "markdown": "**Note:** `\"class\": \"callout\"` - a left border in the primary color on a tinted background, defined in `theme.css`.",
+                "class": "callout md:col-span-6"
+            },
+            {
+                "widget": "markdown",
+                "markdown": "**\"class\": \"brand-bg rounded-xl p-6\"** - the image of the login page, white text on it.",
+                "class": "brand-bg rounded-xl p-6 md:col-span-6"
+            },
+            {
+                "widget": "markdown",
+                "markdown": "### 7. One widget by its title\n`theme.css` can target a single widget: `section[data-title=\"Styled by its title\"]`.",
+                "class": "mt-4"
+            },
+            {
+                "widget": "markdown",
+                "markdown": "No `class`, no `style` - only a title.",
+                "title": "Styled by its title",
+                "card": true
+            },
+            {
+                "widget": "markdown",
+                "markdown": "### 8. Inline `style`\nThe escape hatch: camelCase CSS on the widget's frame, colors still from tokens.",
+                "class": "mt-4"
+            },
+            {
+                "widget": "markdown",
+                "markdown": "`\"style\": {\"borderLeft\": \"4px dashed var(--destructive)\", \"paddingLeft\": \"1rem\"}`",
+                "style": {
+                    "borderLeft": "4px dashed var(--destructive)",
+                    "paddingLeft": "1rem"
+                }
+            },
+            {
+                "widget": "markdown",
+                "class": "md:col-span-12",
+                "markdown": "### 9. How values are shown\n\nTables and display widgets show values by a JSON Schema: the platform's metadata (table or query columns), and over it the widget's `\"schema\"` - for data that has no metadata (expressions) or needs more (a text column that holds links). The data itself stays as it is (export, filters, expressions). `format`: `uri` (link), `email`, `date`, `date-time`, `time`, `currency:EUR` (`currency:EUR:0` without cents), `percent`, `number:2`; `contentMediaType: image/...` (a picture); `oneOf` with `const` / `title` (codes by their name); `title` (the header)."
+            },
+            {
+                "widget": "table",
+                "title": "Formatted columns",
+                "class": "md:col-span-12",
+                "expression": "[{'page': '/page/Home', 'contact': 'nancy@northwind.example', 'amount': 1234.5, 'share': 0.25, 'weight': 3.14159, 'ordered': '1996-07-04', 'shipped': '1996-07-16T10:30:00', 'status': 3, 'picture': '/assets/images/northwind.svg'}, {'page': '/page/ref-forms', 'contact': 'andrew@northwind.example', 'amount': 89, 'share': 0.075, 'weight': 12, 'ordered': '1998-05-06', 'shipped': '1998-05-07T08:00:00', 'status': 1, 'picture': '/assets/images/northwind.svg'}]",
+                "schema": {
+                    "properties": {
+                        "page": {
+                            "title": "Page",
+                            "format": "uri"
+                        },
+                        "contact": {
+                            "title": "Contact",
+                            "format": "email"
+                        },
+                        "amount": {
+                            "title": "Amount",
+                            "format": "currency:EUR"
+                        },
+                        "share": {
+                            "title": "Share",
+                            "format": "percent"
+                        },
+                        "weight": {
+                            "title": "Weight",
+                            "format": "number:2"
+                        },
+                        "ordered": {
+                            "title": "Ordered",
+                            "format": "date"
+                        },
+                        "shipped": {
+                            "title": "Shipped",
+                            "format": "date-time"
+                        },
+                        "status": {
+                            "title": "Status",
+                            "widget": "select",
+                            "options": "[{'label': 'Open', 'value': 1}, {'label': 'Packed', 'value': 2}, {'label': 'Shipped', 'value': 3}]"
+                        },
+                        "picture": {
+                            "title": "Picture",
+                            "contentMediaType": "image/svg+xml"
+                        }
+                    }
+                }
+            },
+            {
+                "widget": "table",
+                "title": "A query, augmented",
+                "class": "md:col-span-12",
+                "database": "northwind",
+                "query": "nw-top-customers",
+                "schema": {
+                    "properties": {
+                        "Revenue": {
+                            "format": "currency:USD:0"
+                        },
+                        "Orders": {
+                            "title": "Orders placed",
+                            "format": "number"
+                        },
+                        "Country": {
+                            "title": "Ship to"
+                        }
+                    }
+                }
+            },
+            {
+                "widget": "markdown",
+                "class": "md:col-span-12",
+                "markdown": "The query's metadata (column types, the customer key linking to its record) stays; the layout adds what SQL cannot say: `Revenue` is an amount in dollars (`currency:USD:0`: without cents), two columns get other headers."
+            },
+            {
+                "widget": "display",
+                "title": "A display widget",
+                "class": "md:col-span-6",
+                "display": "$query('northwind', 'nw-kpis')[0]",
+                "schema": {
+                    "properties": {
+                        "Revenue": {
+                            "title": "Revenue (all orders)",
+                            "format": "currency:USD:0",
+                            "icon": "payments"
+                        },
+                        "Orders": {
+                            "format": "number",
+                            "icon": "receipt_long"
+                        },
+                        "Customers": {
+                            "title": "Customers with orders",
+                            "icon": "groups"
+                        },
+                        "Avg order": {
+                            "title": "Average order",
+                            "format": "currency:USD:0",
+                            "icon": "shopping_cart"
+                        }
+                    }
+                }
+            },
+            {
+                "widget": "markdown",
+                "class": "md:col-span-6",
+                "markdown": "The value comes from an expression, so there is no metadata: the widget's `schema` describes the object's fields - labels and formats - without changing the data."
+            }
+        ]
+    }
+}

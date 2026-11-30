@@ -1,0 +1,9 @@
+{
+    "ID": "nw-customer-countries",
+    "database": "dj/northwind",
+    "type": "read",
+    "query-pointer": "sql",
+    "roles": [
+        "authenticated"
+    ]
+}

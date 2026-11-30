@@ -1,0 +1,9 @@
+SELECT
+  o.ORDER_ID,
+  o.CUSTOMER_ID,
+  o.SHIP_COUNTRY AS "Country",
+  o.ORDER_DATE AS "Ordered",
+  o.SHIPPED_DATE AS "Shipped",
+  o.FREIGHT AS "Freight"
+FROM ORDERS o
+ORDER BY o.ORDER_ID

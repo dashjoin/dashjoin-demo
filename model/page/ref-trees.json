@@ -1,0 +1,39 @@
+{
+    "ID": "ref-trees",
+    "layout": {
+        "widget": "page",
+        "frame": {
+            "title": "Trees"
+        },
+        "children": [
+            {
+                "widget": "markdown",
+                "markdown": "## Trees\n\nThe `tree` widget has three sources. Nodes `{text, href, icon, roles, children}` are entries; anything else is shown as a value (keys and foreign keys of a query as linked labels). Folders start closed, except the branch that leads to the current page."
+            },
+            {
+                "widget": "tree",
+                "title": "Recursive query: reports to Andrew Fuller",
+                "class": "md:col-span-4",
+                "database": "northwind",
+                "query": "orgchart",
+                "arguments": "{'node': 2}"
+            },
+            {
+                "widget": "tree",
+                "title": "Recursive expression: categories and products",
+                "class": "md:col-span-4",
+                "expression": "node = null ? $all('northwind', 'CATEGORIES').{'text': CATEGORY_NAME, 'icon': 'category', 'category': CATEGORY_ID} : node.category ? $all('northwind', 'PRODUCTS', null, null, 'PRODUCT_NAME', false, {'CATEGORY_ID': node.category}).{'text': PRODUCT_NAME, 'href': '/northwind/PRODUCTS/' & PRODUCT_ID, 'children': []} : []"
+            },
+            {
+                "widget": "tree",
+                "title": "Static expression",
+                "class": "md:col-span-4",
+                "expression": "[{'text': 'Northwind', 'icon': 'store', 'children': [{'text': 'Customers', 'icon': 'people', 'href': '/northwind/CUSTOMERS'}, {'text': 'Orders', 'icon': 'receipt_long', 'href': '/northwind/ORDERS'}]}, {'text': 'Examples', 'icon': 'auto_awesome', 'children': [{'text': 'Trees', 'href': '/page/ref-trees'}, {'text': 'Variables', 'href': '/page/ref-variables'}]}, {'text': 'Admins only', 'icon': 'lock', 'roles': ['admin'], 'children': [{'text': 'Query catalog', 'href': '/config/dj-query-catalog'}]}]"
+            },
+            {
+                "widget": "markdown",
+                "markdown": "- **Recursive query** - a catalog query with an argument (`orgchart`: `node` -> direct reports). The roots come from `arguments` (without it: the current record's key), opening a node runs the query again with the node's value - the first column.\n- **Recursive expression** - an expression that uses `node`: the roots are the expression with `node = null`, opening a node runs it again with `node` = that node.\n- **Static expression** - the result is the whole tree, `children` inside.\n\nA catalog query without arguments is a flat tree from its rows - the sidebar's `dj-navigation` is one."
+            }
+        ]
+    }
+}

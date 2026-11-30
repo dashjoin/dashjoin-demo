@@ -1,0 +1,112 @@
+{
+    "ID": "Kiosk",
+    "layout": {
+        "widget": "page",
+        "frame": {
+            "toolbar": false,
+            "sidebar": false,
+            "tabTitle": "Northwind live"
+        },
+        "class": "min-h-svh p-4 md:p-6",
+        "children": [
+            {
+                "widget": "toolbar",
+                "class": "md:col-span-12 border-b pb-2",
+                "children": [
+                    {
+                        "widget": "icon",
+                        "icon": "arrow_back",
+                        "tooltip": "Back to the app",
+                        "href": "/page/Home"
+                    },
+                    {
+                        "widget": "text",
+                        "text": "Northwind - live",
+                        "class": "pl-2 text-lg font-semibold"
+                    },
+                    {
+                        "widget": "spacer"
+                    },
+                    {
+                        "widget": "search"
+                    },
+                    {
+                        "widget": "locale-switch"
+                    },
+                    {
+                        "widget": "dark-mode-switch"
+                    },
+                    {
+                        "widget": "logout-button"
+                    }
+                ]
+            },
+            {
+                "widget": "container",
+                "class": "md:col-span-12",
+                "redrawInterval": 30,
+                "children": [
+                    {
+                        "widget": "stat",
+                        "class": "md:col-span-3",
+                        "label": "Orders",
+                        "value": "$count($all('northwind', 'ORDERS'))"
+                    },
+                    {
+                        "widget": "stat",
+                        "class": "md:col-span-3",
+                        "label": "Open orders",
+                        "value": "$count($all('northwind', 'ORDERS')[$not(SHIPPED_DATE)])"
+                    },
+                    {
+                        "widget": "stat",
+                        "class": "md:col-span-3",
+                        "label": "Customers",
+                        "value": "$count($all('northwind', 'CUSTOMERS'))"
+                    },
+                    {
+                        "widget": "stat",
+                        "class": "md:col-span-3",
+                        "label": "Products to reorder",
+                        "value": "$count($call('low-stock'))"
+                    }
+                ]
+            },
+            {
+                "widget": "chart",
+                "title": "Revenue by month",
+                "database": "northwind",
+                "query": "nw-revenue-month",
+                "chart": "line",
+                "class": "md:col-span-8"
+            },
+            {
+                "widget": "chart",
+                "title": "Top products",
+                "database": "northwind",
+                "query": "nw-top-products",
+                "chart": "bar",
+                "class": "md:col-span-4",
+                "chartOptions": {
+                    "indexAxis": "y",
+                    "plugins": {
+                        "legend": {
+                            "display": false
+                        }
+                    }
+                }
+            },
+            {
+                "widget": "expansion",
+                "text": "How this page works",
+                "class": "md:col-span-12",
+                "children": [
+                    {
+                        "widget": "markdown",
+                        "markdown": "- `\"frame\": {\"toolbar\": false, \"sidebar\": false}` on the page hides the app's toolbar and sidebar - for a screen in the warehouse. The page brings its own **toolbar** row: `icon`, `text`, `spacer`, `search`, `locale-switch`, `dark-mode-switch`, `logout-button`.\n- The **container** reads its widgets' data again every 30 seconds (`redrawInterval`) - create an order in another tab and watch the numbers.\n- **stat** is a widget written as a JSON layout (`model/widget/stat.json`): `label` and `value` are its parameters, used inside as `widget.label`."
+                    }
+                ]
+            }
+        ]
+    }
+}

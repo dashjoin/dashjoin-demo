@@ -1,0 +1,6 @@
+{
+    "ID": "aia",
+    "djClassName": "com.dashjoin.ai.AIApp",
+    "model": "default",
+    "systemPrompt": "Answer briefly."
+}

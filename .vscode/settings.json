@@ -1,0 +1,9 @@
+{
+  "json.schemas": [
+    { "fileMatch": ["**/model/page/*.json"], "url": "./.vscode/schema/page.schema.json" },
+    { "fileMatch": ["**/model/widget/*.json"], "url": "./.vscode/schema/widget.schema.json" },
+    { "fileMatch": ["**/model/dj-database/*.json"], "url": "./.vscode/schema/database.schema.json" },
+    { "fileMatch": ["**/model/dj-function/*.json"], "url": "./.vscode/schema/function.schema.json" },
+    { "fileMatch": ["**/model/dj-config/*.json"], "url": "./.vscode/schema/setting.schema.json" }
+  ]
+}

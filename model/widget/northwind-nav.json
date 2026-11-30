@@ -1,0 +1,217 @@
+{
+    "ID": "northwind-nav",
+    "layout": {
+        "widget": "container",
+        "class": "[&>div]:gap-1",
+        "children": [
+            {
+                "widget": "text",
+                "text": "Northwind Traders",
+                "class": "px-2 pt-4 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+            },
+            {
+                "widget": "text",
+                "icon": "dashboard",
+                "text": "Dashboard",
+                "href": "/page/Home"
+            },
+            {
+                "widget": "text",
+                "icon": "people",
+                "text": "Customers",
+                "href": "/page/Customers"
+            },
+            {
+                "widget": "text",
+                "icon": "receipt_long",
+                "text": "Orders",
+                "href": "/page/Orders"
+            },
+            {
+                "widget": "text",
+                "icon": "inventory_2",
+                "text": "Products",
+                "href": "/page/Products"
+            },
+            {
+                "widget": "text",
+                "icon": "badge",
+                "text": "Team",
+                "href": "/page/Team"
+            },
+            {
+                "widget": "text",
+                "icon": "insights",
+                "text": "Sales",
+                "href": "/page/Sales"
+            },
+            {
+                "widget": "text",
+                "icon": "payments",
+                "text": "Price list",
+                "href": "/page/PriceList"
+            },
+            {
+                "widget": "text",
+                "text": "Work",
+                "class": "px-2 pt-4 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+            },
+            {
+                "widget": "text",
+                "icon": "add_shopping_cart",
+                "text": "New order",
+                "href": "/page/NewOrder"
+            },
+            {
+                "widget": "text",
+                "icon": "support_agent",
+                "text": "Customer service",
+                "href": "/page/Service"
+            },
+            {
+                "widget": "text",
+                "icon": "campaign",
+                "text": "Newsletter",
+                "href": "/page/Newsletter"
+            },
+            {
+                "widget": "text",
+                "icon": "upload_file",
+                "text": "Import",
+                "href": "/page/Import"
+            },
+            {
+                "widget": "text",
+                "icon": "tv",
+                "text": "Kiosk",
+                "href": "/page/Kiosk"
+            },
+            {
+                "widget": "text",
+                "icon": "palette",
+                "text": "Layout and style",
+                "href": "/page/Layout"
+            },
+            {
+                "widget": "text",
+                "text": "Reference",
+                "class": "px-2 pt-4 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+            },
+            {
+                "widget": "text",
+                "icon": "filter_alt",
+                "text": "Table filters",
+                "href": "/page/ref-filters"
+            },
+            {
+                "widget": "text",
+                "icon": "table_rows",
+                "text": "Tables and lists",
+                "href": "/page/ref-tables"
+            },
+            {
+                "widget": "text",
+                "icon": "dynamic_form",
+                "text": "Forms",
+                "href": "/page/ref-forms"
+            },
+            {
+                "widget": "text",
+                "icon": "chat",
+                "text": "Dialogs and progress",
+                "href": "/page/ref-dialogs"
+            },
+            {
+                "widget": "text",
+                "icon": "map",
+                "text": "Maps",
+                "href": "/page/ref-maps"
+            },
+            {
+                "widget": "text",
+                "icon": "account_tree",
+                "text": "Trees",
+                "href": "/page/ref-trees"
+            },
+            {
+                "widget": "text",
+                "icon": "sync_alt",
+                "text": "Variables",
+                "href": "/page/ref-variables"
+            },
+            {
+                "widget": "text",
+                "icon": "translate",
+                "text": "Languages",
+                "href": "/page/ref-i18n"
+            },
+            {
+                "widget": "text",
+                "icon": "brush",
+                "text": "Styling",
+                "href": "/page/ref-styling"
+            },
+            {
+                "widget": "text",
+                "icon": "web",
+                "text": "App frame",
+                "href": "/page/ref-frame"
+            },
+            {
+                "widget": "text",
+                "icon": "widgets",
+                "text": "Widgets in widgets",
+                "href": "/page/ref-compose"
+            },
+            {
+                "widget": "text",
+                "text": "Admin",
+                "class": "px-2 pt-4 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground",
+                "roles": [
+                    "admin",
+                    "authenticated"
+                ]
+            },
+            {
+                "widget": "text",
+                "icon": "table_view",
+                "text": "All tables",
+                "href": "/config/dj-database/dj%2Fnorthwind",
+                "roles": [
+                    "admin",
+                    "authenticated"
+                ]
+            },
+            {
+                "widget": "text",
+                "icon": "code",
+                "text": "Notebook",
+                "href": "/page/Notebook",
+                "roles": [
+                    "admin",
+                    "authenticated"
+                ]
+            },
+            {
+                "widget": "text",
+                "icon": "rule",
+                "text": "Lint and tests",
+                "href": "/page/Lint",
+                "roles": [
+                    "admin",
+                    "authenticated"
+                ]
+            },
+            {
+                "widget": "text",
+                "icon": "schema",
+                "text": "Data model",
+                "href": "/page/ERDiagram",
+                "roles": [
+                    "admin",
+                    "authenticated"
+                ]
+            }
+        ]
+    }
+}

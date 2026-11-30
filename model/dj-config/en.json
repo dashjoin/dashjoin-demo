@@ -1,0 +1,16 @@
+{
+    "ID": "en",
+    "description": "English",
+    "category": "i18n",
+    "type": "map",
+    "map": {
+        "home.intro": "**This is a demo of the Dashjoin platform.** Northwind Traders is a small food trading company, and this app runs its business: customers, orders, products and the team. Everything you see is configuration - JSON layouts, SQL and JSONata - plus three small React widgets. Every page ends with *How this page works*; the **Reference** section of the sidebar shows each feature with all its options.",
+        "customers.table": "Customers in ${variable.country ? variable.country : 'Germany'}",
+        "layout.roles": "Every widget takes roles (who sees it) and if (an expression).",
+        "team.diagram": "Org chart: connect a manager to an employee, or delete a line",
+        "pricelist.table": "Prices in ${variable.currency ? variable.currency : 'EUR'}, with volume discount",
+        "sales.chart": "Revenue per month and category in ${(variable.year ? variable.year : 1997)}",
+        "orders.hint": "Select orders to ship them or to remind the customer.",
+        "team.graph": "The team as a graph: click a person to add their orders and territories"
+    }
+}

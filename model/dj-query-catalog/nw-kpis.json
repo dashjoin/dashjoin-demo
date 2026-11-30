@@ -1,0 +1,9 @@
+{
+    "ID": "nw-kpis",
+    "database": "dj/northwind",
+    "type": "read",
+    "query-pointer": "sql",
+    "roles": [
+        "authenticated"
+    ]
+}

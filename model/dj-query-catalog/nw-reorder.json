@@ -1,0 +1,19 @@
+{
+    "ID": "nw-reorder",
+    "database": "dj/northwind",
+    "type": "write",
+    "query-pointer": "sql",
+    "roles": [
+        "authenticated"
+    ],
+    "arguments": {
+        "product": {
+            "type": "integer",
+            "sample": "38"
+        },
+        "amount": {
+            "type": "integer",
+            "sample": "20"
+        }
+    }
+}

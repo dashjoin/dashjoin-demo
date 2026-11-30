@@ -5,36 +5,90 @@
         "children": [
             {
                 "widget": "markdown",
-                "markdown": "### [Universal DB Frontend](/#/table/config/dj-database)\n\nConnect to any SQL or NoSQL database, browse, search, and edit its contents. Extend the schema on the fly. \n\n [<img src=\"https://img.youtube.com/vi/zXXtR9zSOXs/mqdefault.jpg\">](https://www.youtube.com/watch?v=zXXtR9zSOXs)"
+                "class": "md:col-span-12 callout",
+                "markdown": "home.intro"
             },
             {
-                "widget": "markdown",
-                "markdown": "### [Query Catalog & Editor](/#/table/config/dj-query-catalog)\n\nAutomatically collect schema information that powers an intuitive graphical query editor! \n\n [<img src=\"https://img.youtube.com/vi/yxjE8GgXtfo/mqdefault.jpg\">](https://www.youtube.com/watch?v=yxjE8GgXtfo)"
+                "widget": "hero-kpis",
+                "heading": "Northwind Traders",
+                "subheading": "Two years of trading at a glance",
+                "database": "northwind",
+                "query": "nw-kpis",
+                "trendQuery": "nw-revenue-month",
+                "currency": [
+                    "Revenue",
+                    "Avg order"
+                ]
             },
             {
-                "widget": "markdown",
-                "markdown": "### [Layout Designer](/#/table/config/page)\n\nGraphically customize the layout for different types found in the database. Leverage the query editor to include meaningful charts.\n\n [<img src=\"https://img.youtube.com/vi/RuM-im9wd58/mqdefault.jpg\">](https://www.youtube.com/watch?v=RuM-im9wd58)"
+                "widget": "chart",
+                "title": "Revenue by month",
+                "database": "northwind",
+                "query": "nw-revenue-month",
+                "chart": "line",
+                "class": "md:col-span-8"
             },
             {
-                "widget": "markdown",
-                "markdown": "### [Functions and Processes](/#/table/config/dj-function)\n\nSeamlessly start and integrate REST services from the application and monitor progress. \n\n [<img src=\"https://img.youtube.com/vi/XuymQh6aMIk/mqdefault.jpg\">](https://www.youtube.com/watch?v=XuymQh6aMIk)"
+                "widget": "chart",
+                "title": "Revenue by category",
+                "database": "northwind",
+                "query": "nw-revenue-category",
+                "chart": "doughnut",
+                "class": "md:col-span-4"
             },
             {
-                "widget": "markdown",
-                "markdown": "### Data Integration and Federation\n\nVisually map external data sources to your model. Load the data into a warehouse or federate the source into a virtual linked-data graph. \n\n [<img src=\"https://img.youtube.com/vi/ZsjyucALidY/mqdefault.jpg\">](https://www.youtube.com/watch?v=ZsjyucALidY)"
+                "widget": "table",
+                "title": "Top customers",
+                "class": "md:col-span-8",
+                "hideTablePagination": true,
+                "columns": [
+                    "Customer",
+                    "Country",
+                    "Orders",
+                    "Revenue"
+                ],
+                "expression": "$query('northwind', 'nw-top-customers').{ 'Customer': {'database': 'northwind', 'table': 'CUSTOMERS', 'pk': [ID]}, 'Country': Country, 'Orders': Orders, 'Revenue': Revenue }",
+                "schema": {
+                    "properties": {
+                        "Revenue": {
+                            "format": "currency:USD:0"
+                        }
+                    }
+                }
             },
             {
-                "widget": "markdown",
-                "markdown": "### [Getting Started & Cloud Deployment](https://dashjoin.com/#getstarted)\n\nDownload the platform or deploy the apps in your private cloud or book our PaaS service. All apps scale horizontally and support state of the art cloud stacks. \n\n [<img src=\"https://img.youtube.com/vi/_xmFRwhbAFA/mqdefault.jpg\">](https://www.youtube.com/watch?v=_xmFRwhbAFA)"
+                "widget": "display",
+                "title": "Highlights",
+                "class": "md:col-span-4",
+                "card": true,
+                "display": "( $months := $query('northwind', 'nw-revenue-month'); $best := $months[Revenue = $max($months.Revenue)]; { 'Best month': $best.Month, 'Best seller': $query('northwind', 'nw-top-products')[0].Product, 'Top sales person': $query('northwind', 'nw-top-employees')[0].Employee, 'Products to reorder': $count($call('low-stock')) } )",
+                "schema": {
+                    "properties": {
+                        "Best month": {
+                            "icon": "emoji_events"
+                        },
+                        "Best seller": {
+                            "icon": "local_bar"
+                        },
+                        "Top sales person": {
+                            "icon": "workspace_premium"
+                        },
+                        "Products to reorder": {
+                            "icon": "production_quantity_limits"
+                        }
+                    }
+                }
             },
             {
-                "widget": "markdown",
-                "markdown": "### [Rich Support Matrix](/#/page/Info)\n\nDashjoin supports a wide variety of SQL and NoSQL databases. You can construct queries in a uniform way and you can even define relationships between record from different databases and database types in order to enable a seamless browsing experience. \n\n [<img src=\"https://img.youtube.com/vi/_itCZjvw9D8/mqdefault.jpg\">](https://www.youtube.com/watch?v=_itCZjvw9D8)"
-            },
-            {
-                "widget": "markdown",
-                "title": null,
-                "markdown": "# Universal _Database_ Browser\n\n* Different kinds of databases (relational, document, graph) can be [registered](/#/table/config/dj-database)\n* All metadata is collected automatically\n* By default, every table shows a [\"select all\" table](/#/table/northwind/EMPLOYEES) and a form to create new records\n* Note how the form reflects the database metadata automatically. On the new employee form, enter the letter D in the \"reports to\" field. The system automatically shows an auto-complete based on the valid range\n* All IDs are links to the respective instance pages\n* Using additional metadata, we instructed the system to use the employee last name instead of the ID as the link label\n* The [instance page](/#/resource/northwind/EMPLOYEES/2) also shows all related records\n* [On this record](/#/resource/northwind/CUSTOMERS/ALFKI), this includes related records on other databases. This relationship can be added by the user\n* Perform a [search](/#/search/cheese) across all database\n\n# Query Catalog & Editor\n\n* The query catalog manages various queries that are used in the app\n* On the [query page](/#/resource/config/dj-query-catalog/list), press \"Editor\" to play with the query\n* [SPARQL example](/#/resource/config/dj-query-catalog/locatedInCountry)\n* [Firestore example](/#/resource/config/dj-query-catalog/firestore)\n\n# Layout Designer\n\n* Queries can be used to drive [dashboards](/#/page/Chart). Press the pen symbol, enter the widget context menu, and select edit to modify widgets. You can also drag and drop widgets if the grid layout is active (see top left)\n* Instance pages can also be customized. The [customer page](/#/resource/northwind/CUSTOMERS/ALFKI) contains a widget to send an email to the customer and to check the customer address using an external address validation service\n\n# Functions and Processes\n\n* [Functions](/#/table/config/dj-function) allow configuring external services such as email and REST APIs\n* [This service](/#/resource/config/dj-function/address) configures the address service used on the customer page\n* [Email](/#/resource/config/dj-function/email) is defined here\n\n# Data Integration and Federation\n\n* Functions can also include extract transform load (ETL) that allows loading data into one of the connected DBs\n* [This example](/#/resource/config/dj-function/misp) loads JSON data from the web. Press \"Run\" to start the ETL. This will create a new [table](/#/table/sqlite/MISP_Event) and load the data.\n\n# Rich Support Matrix\n\n* As mentioned before, Dashjoin can handle relational, document, and graph DBs\n* Dashjoin also supports graph queries offered by the databases and even support [OpenCypher queries](/#/resource/config/dj-query-catalog/cypher) across databases\n* Graph queries can also be used on Charts and [Tables](/#/page/Chart) (the org chart display is driven by the OpenCypher query)"
+                "widget": "expansion",
+                "text": "About this demo",
+                "class": "md:col-span-12",
+                "children": [
+                    {
+                        "widget": "markdown",
+                        "markdown": "Northwind Traders sells food from 29 suppliers to 91 customers in 21 countries. Every page of this app is configuration in the app folder: JSON layouts, SQL and JSONata - plus three small React widgets. Each page ends with **How this page works**.\n\n| Page | Shows |\n|---|---|\n| Dashboard | a React widget (`hero-kpis`), charts, a table with links, a key / value display |\n| Customers | map, a click that sets a variable, a table that follows it, search in one table |\n| Orders | table filters, actions on selected rows, progress; the order page: edit, order lines, invoice, print |\n| Products | tabs per category, tables edited in place, a function, a write query; the product page: a widget with a library |\n| Team | org chart as tree, diagram and graph |\n| Sales | a form that filters a page, stacked charts, ad hoc analytics |\n| Price list | a REST service as a function, a library function with tests |\n| New order | a wizard (stepper), forms with references, a trigger that fills in the order date |\n| Customer service | form fields (files, photos, dictation, QR codes), dialogs |\n| Newsletter | a markdown editor with actions, an AI assistant |\n| Import | importing spreadsheets into the database, uploading files |\n| Kiosk | a full-screen page that refreshes itself, a widget with parameters |\n| Layout and style | the grid, cards, colors, lists, HTML, images |\n\nThe **Reference** section of the sidebar has one page per topic with all its options - filters, form fields, dialogs, maps, trees, variables, languages, styling, the app frame, widgets using widgets.\n\nLanguages: English and German (the picker in the toolbar). The Admin section of the sidebar opens the database settings, the notebook, lint and the data model."
+                    }
+                ]
             }
         ]
     }

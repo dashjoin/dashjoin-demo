@@ -1,0 +1,117 @@
+{
+    "ID": "Service",
+    "layout": {
+        "widget": "page",
+        "frame": {
+            "title": "Customer service"
+        },
+        "children": [
+            {
+                "widget": "button",
+                "title": "Report a problem with an order",
+                "text": "Send",
+                "icon": "send",
+                "class": "md:col-span-12",
+                "onScan": "{'order': $number(scanned)}",
+                "schema": {
+                    "type": "object",
+                    "required": [
+                        "order",
+                        "reason"
+                    ],
+                    "properties": {
+                        "order": {
+                            "type": "integer",
+                            "title": "Order (or scan its QR code)",
+                            "ref": "dj/northwind/ORDERS/ORDER_ID"
+                        },
+                        "reason": {
+                            "type": "string",
+                            "title": "What went wrong",
+                            "widget": "select",
+                            "options": "['Damaged', 'Late', 'Wrong product', 'Missing items']"
+                        },
+                        "noticed": {
+                            "type": "string",
+                            "title": "Noticed on",
+                            "widget": "date"
+                        },
+                        "contact": {
+                            "type": "string",
+                            "title": "Reply to",
+                            "format": "email"
+                        },
+                        "description": {
+                            "type": "string",
+                            "title": "Description (dictation)",
+                            "widget": "voice",
+                            "multiline": true,
+                            "class": "col-span-12"
+                        },
+                        "photo": {
+                            "type": "object",
+                            "title": "Photo, up to 2 MB",
+                            "widget": "binary file with metadata",
+                            "accept": "image/*",
+                            "capture": "environment",
+                            "limit": 2
+                        },
+                        "documents": {
+                            "type": "array",
+                            "title": "Delivery note and other files",
+                            "widget": "file with metadata",
+                            "multiple": true
+                        }
+                    }
+                },
+                "onClick": "( $o := $read('northwind', 'ORDERS', form.order); $notify('Ticket for order ' & form.order & ' (' & $read('northwind', 'CUSTOMERS', $o.CUSTOMER_ID).COMPANY_NAME & '): ' & form.reason) )"
+            },
+            {
+                "widget": "button",
+                "title": "Update the contact of Alfreds Futterkiste",
+                "text": "Save",
+                "class": "md:col-span-6",
+                "expression": "$read('northwind', 'CUSTOMERS', 'ALFKI')",
+                "schemaExpression": "{'type': 'object', 'properties': $merge(['CONTACT_NAME', 'CONTACT_TITLE', 'PHONE'].{ $: {'type': 'string', 'title': $replace($, '_', ' ')} })}",
+                "onClick": "( $update('northwind', 'CUSTOMERS', 'ALFKI', form); 'Saved' )"
+            },
+            {
+                "widget": "container",
+                "title": "Dialogs",
+                "card": true,
+                "class": "md:col-span-6",
+                "children": [
+                    {
+                        "widget": "button",
+                        "text": "Choose a shipper",
+                        "icon": "local_shipping",
+                        "onClick": "( $s := $dialog({'title': 'Shipping', 'message': 'How should the replacement be shipped?', 'buttons': $all('northwind', 'SHIPPERS').{'label': COMPANY_NAME, 'value': SHIPPER_ID}}); $s ? 'Shipper ' & $read('northwind', 'SHIPPERS', $s).COMPANY_NAME : 'Cancelled' )"
+                    },
+                    {
+                        "widget": "button",
+                        "text": "Offer a voucher",
+                        "icon": "redeem",
+                        "onClick": "( $v := $dialog({'title': 'Voucher', 'alert': 'info', 'message': 'The customer gets a voucher for the next order.', 'schema': {'type': 'object', 'required': ['amount'], 'properties': {'amount': {'type': 'number', 'title': 'Amount in USD', 'minimum': 5}, 'note': {'type': 'string', 'title': 'Note', 'widget': 'textarea'}}}, 'value': {'amount': 20}, 'buttons': ['Cancel', {'label': 'Send voucher', 'submit': true}]}); $v ? $alert('Voucher of $' & $v.amount & ' sent') )"
+                    },
+                    {
+                        "widget": "button",
+                        "text": "Call back",
+                        "icon": "call",
+                        "onClick": "( $name := $prompt('Who called?'); $name and $confirm('Call ' & $name & ' back now?') ? $notify('Calling ' & $name) )"
+                    }
+                ]
+            },
+            {
+                "widget": "expansion",
+                "text": "How this page works",
+                "class": "md:col-span-12",
+                "children": [
+                    {
+                        "widget": "markdown",
+                        "markdown": "- **button** with a `schema`: the form's controls follow the JSON Schema - `ref` (an order lookup), `widget: select` (a choice), `widget: date`, `format: email`, `widget: voice` (dictation, where the browser supports it), file fields with `accept`, `capture` and `limit`. `onScan` adds a scan icon: the scanned code fills the form.\n- **Update a contact**: `expression` loads the record as the form's value, `schemaExpression` computes the form, `onClick` saves it with `$update`.\n- **Dialogs**: `$dialog` with buttons (from a query) or a form, `$prompt`, `$confirm`, `$alert` and `$notify`. They return the answer to the expression."
+                    }
+                ]
+            }
+        ]
+    }
+}

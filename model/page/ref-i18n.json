@@ -1,0 +1,50 @@
+{
+    "ID": "ref-i18n",
+    "layout": {
+        "widget": "page",
+        "frame": {
+            "title": "Languages"
+        },
+        "children": [
+            {
+                "widget": "markdown",
+                "title": "Translations",
+                "markdown": "Switch the language with the picker in the toolbar (configured in `assets/logincfg.json`). Texts in layouts are plain English; the German versions live in `model/dj-config/de.json`. See [I18N.md](https://github.com/dashjoin/dashjoin-newui/blob/main/I18N.md)"
+            },
+            {
+                "widget": "text",
+                "title": "Templates",
+                "text": "Current language: ${locale}",
+                "class": "md:col-span-6"
+            },
+            {
+                "widget": "display",
+                "title": "In expressions",
+                "display": "{ 'locale': locale, 'translated': $translate('Customers per country') }",
+                "class": "md:col-span-6"
+            },
+            {
+                "widget": "button",
+                "title": "Client actions",
+                "text": "Say hello",
+                "onClick": "$notify($translate('Hello') & ', ' & user)",
+                "class": "md:col-span-6"
+            },
+            {
+                "widget": "text",
+                "title": "Dates and numbers",
+                "text": "Open the employees table: birth and hire dates follow the selected language",
+                "href": "/northwind/EMPLOYEES",
+                "icon": "table_view",
+                "class": "md:col-span-6"
+            },
+            {
+                "widget": "chart",
+                "title": "Customers per country",
+                "database": "northwind",
+                "query": "group",
+                "chart": "bar"
+            }
+        ]
+    }
+}

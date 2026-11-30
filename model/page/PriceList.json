@@ -1,0 +1,66 @@
+{
+    "ID": "PriceList",
+    "layout": {
+        "widget": "page",
+        "frame": {
+            "title": "Price list"
+        },
+        "children": [
+            {
+                "widget": "variable",
+                "title": "Currency",
+                "text": "Show",
+                "class": "md:col-span-4",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "currency": {
+                            "type": "string",
+                            "title": "Currency",
+                            "widget": "select",
+                            "options": "['EUR', 'GBP', 'CHF', 'JPY']"
+                        }
+                    }
+                }
+            },
+            {
+                "widget": "display",
+                "title": "Exchange rate",
+                "class": "md:col-span-8",
+                "card": true,
+                "display": "( $c := variable.currency ? variable.currency : 'EUR'; $r := $call('exchange-rates', {'to': $c}); {'1 USD': $r.rates.$lookup($, $c) & ' ' & $c, 'As of': $r.date, 'Source': 'frankfurter.app (European Central Bank)'} )",
+                "schema": {
+                    "properties": {
+                        "1 USD": {
+                            "icon": "currency_exchange"
+                        },
+                        "As of": {
+                            "icon": "event"
+                        },
+                        "Source": {
+                            "icon": "public"
+                        }
+                    }
+                }
+            },
+            {
+                "widget": "table",
+                "title": "pricelist.table",
+                "class": "md:col-span-12",
+                "perPage": 10,
+                "expression": "( $c := variable.currency ? variable.currency : 'EUR'; $rate := $lookup($call('exchange-rates', {'to': $c}).rates, $c); $discount := $use('discount') ~> $eval; $all('northwind', 'PRODUCTS', null, null, 'PRODUCT_NAME', false, {'DISCONTINUED': 0}).( $p := UNIT_PRICE * $rate; {'Product': {'database': 'northwind', 'table': 'PRODUCTS', 'pk': [PRODUCT_ID]}, 'Unit': QUANTITY_PER_UNIT, 'Price': $round($p, 2), '10 units': $round($discount($p * 10), 2), '100 units': $round($discount($p * 100), 2)} ) )"
+            },
+            {
+                "widget": "expansion",
+                "text": "How this page works",
+                "class": "md:col-span-12",
+                "children": [
+                    {
+                        "widget": "markdown",
+                        "markdown": "- **exchange-rates** is a function of type RestJson (`model/dj-function/exchange-rates.json`): it calls a web service, `${to}` in its URL comes from the argument - `$call('exchange-rates', {'to': 'EUR'})`. Calls run on the server, so no API key or CORS setup reaches the browser.\n- **discount** is a JSONata library function (`model/dj-library/discount.json`) with unit tests: 5% off from 100, 10% off from 1000. Admins run its tests on the *Lint and tests* page.\n- The **variable** form sets `variable.currency`; the display and the table follow."
+                    }
+                ]
+            }
+        ]
+    }
+}

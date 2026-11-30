@@ -1,6 +1,0 @@
-function($s, $arr) {
-  [$arr#$row[$s in $].(
-    $col := $#$col[$s = $].$col;
-    {'row': $row, 'col': [$col]}
-  )]
-}

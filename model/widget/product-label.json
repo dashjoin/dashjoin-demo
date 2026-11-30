@@ -1,0 +1,7 @@
+{
+    "ID": "product-label",
+    "layout": {
+        "widget": "react-component",
+        "source-pointer": "tsx"
+    }
+}

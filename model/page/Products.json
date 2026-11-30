@@ -1,0 +1,83 @@
+{
+    "ID": "Products",
+    "layout": {
+        "widget": "page",
+        "children": [
+            {
+                "widget": "tabs",
+                "card": true,
+                "class": "md:col-span-12",
+                "foreach": "$all('northwind', 'CATEGORIES', null, null, 'CATEGORY_NAME')",
+                "children": [
+                    {
+                        "widget": "table",
+                        "title": "${value.CATEGORY_NAME}",
+                        "perPage": 8,
+                        "editable": true,
+                        "expression": "$all('northwind', 'PRODUCTS', null, null, 'PRODUCT_NAME', false, {'CATEGORY_ID': value.CATEGORY_ID})",
+                        "columns": [
+                            "PRODUCT_NAME",
+                            "QUANTITY_PER_UNIT",
+                            "UNIT_PRICE",
+                            "UNITS_IN_STOCK",
+                            "DISCONTINUED"
+                        ],
+                        "schema": {
+                            "properties": {
+                                "PRODUCT_ID": {
+                                    "pkpos": 0
+                                },
+                                "PRODUCT_NAME": {
+                                    "title": "Product"
+                                },
+                                "QUANTITY_PER_UNIT": {
+                                    "title": "Unit"
+                                },
+                                "UNIT_PRICE": {
+                                    "title": "Price",
+                                    "type": "number"
+                                },
+                                "UNITS_IN_STOCK": {
+                                    "title": "In stock",
+                                    "type": "number"
+                                },
+                                "DISCONTINUED": {
+                                    "title": "Discontinued",
+                                    "type": "boolean"
+                                }
+                            }
+                        },
+                        "onChange": "$update('northwind', 'PRODUCTS', id, updatedRow)"
+                    }
+                ]
+            },
+            {
+                "widget": "table",
+                "title": "Running low",
+                "class": "md:col-span-12",
+                "expression": "$call('low-stock').{'ID': PRODUCT_ID, 'Product': {'database': 'northwind', 'table': 'PRODUCTS', 'pk': [PRODUCT_ID]}, 'In stock': UNITS_IN_STOCK, 'On order': UNITS_ON_ORDER, 'Reorder level': REORDER_LEVEL}",
+                "schema": {
+                    "properties": {
+                        "ID": {
+                            "exclude": true
+                        }
+                    }
+                },
+                "actions": {
+                    "Order 20 more": "(selected.$query('northwind', 'nw-reorder', {'product': ID, 'amount': 20}); $refresh())"
+                }
+            },
+            {
+                "widget": "expansion",
+                "text": "How this page works",
+                "class": "md:col-span-12",
+                "children": [
+                    {
+                        "widget": "markdown",
+                        "markdown": "- **tabs** with `foreach`: one tab per category; inside, the category is `value`.\n- The tables are **edited in place** (`editable`): click a cell, Enter saves via `onChange` (`$update`). The `schema` gives titles, types and the key (`pkpos`).\n- **Running low** calls the function `low-stock` (`model/dj-function/low-stock.json`, a JSONata function on the server). Its action runs the write query `nw-reorder` (`UPDATE ... SET UNITS_ON_ORDER = ...`).\n- Open a product: its page shows the sales per month (a query with an argument) and a shelf label drawn by the React widget `product-label` with a barcode library from `assets/lib/`."
+                    }
+                ]
+            }
+        ]
+    }
+}
