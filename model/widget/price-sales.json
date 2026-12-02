@@ -1,0 +1,7 @@
+{
+    "ID": "price-sales",
+    "layout": {
+        "widget": "react-component",
+        "source-pointer": "tsx"
+    }
+}
