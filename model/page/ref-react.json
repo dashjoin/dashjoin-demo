@@ -1,0 +1,34 @@
+{
+    "ID": "ref-react",
+    "layout": {
+        "widget": "page",
+        "frame": {
+            "title": "React widgets"
+        },
+        "children": [
+            {
+                "widget": "markdown",
+                "markdown": "A runtime React widget is TSX in `model/widget/<ID>.tsx`, registered by `model/widget/<ID>.json`. The UI compiles it in the browser, no build. It imports from a fixed list of modules: `react`, `react-dom`, `@dashjoin/sdk`, `@dashjoin/ui`, `leaflet`, `chart.js`, `marked`."
+            },
+            {
+                "widget": "markdown",
+                "markdown": "**A library the UI ships.** `price-sales` ([model/widget/price-sales.tsx](https://github.com/dashjoin/dashjoin-demo/blob/main/model/widget/price-sales.tsx)) imports `chart.js/auto` and draws one bubble per product (catalog query `nw-price-sales`): list price, units sold, and revenue as the size. Do the cheap products sell the volume? Click a bubble to open the product. Chart.js loads only when a widget first uses it."
+            },
+            {
+                "widget": "price-sales",
+                "title": "Price vs. sales",
+                "database": "northwind",
+                "query": "nw-price-sales"
+            },
+            {
+                "widget": "markdown",
+                "markdown": "**A library of your own.** `delivery-signature` ([model/widget/delivery-signature.tsx](https://github.com/dashjoin/dashjoin-demo/blob/main/model/widget/delivery-signature.tsx)) uses [signature_pad](https://github.com/szimek/signature_pad). Its ES module build is in the app folder, `assets/lib/signature-pad-5.1.8.min.mjs`, with its license next to it, and `useLibrary()` loads it. The signature only stays in this browser tab (sessionStorage)."
+            },
+            {
+                "widget": "delivery-signature",
+                "title": "Delivery signature",
+                "order": 10248
+            }
+        ]
+    }
+}

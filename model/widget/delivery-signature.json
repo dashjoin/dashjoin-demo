@@ -1,0 +1,7 @@
+{
+    "ID": "delivery-signature",
+    "layout": {
+        "widget": "react-component",
+        "source-pointer": "tsx"
+    }
+}
