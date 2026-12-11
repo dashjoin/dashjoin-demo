@@ -8,19 +8,19 @@
         "children": [
             {
                 "widget": "markdown",
-                "markdown": "## Table filters\n\nEvery table has a **Filter** row (one input per column). Enter applies a filter, Esc clears it. All filters of a table must match.\n\n| Filter | Meaning |\n|---|---|\n| `Germany` | equals |\n| `~ land` | contains (ignoring case) |\n| `> 500`, `>= 500`, `< 1`, `<= 1` | compares - numbers as numbers, dates as dates |\n| `<> USA` (or `!= USA`) | not equal |\n\nDates and numbers can be typed the way the table shows them (`7/4/1996` in English, `4.7.1996` in German) - they are converted when the filter is applied. The tables below start with filters set in their layout (`\"filter\"` on the column in the schema: `\"schema\": {\"properties\": {\"Country\": {\"filter\": \"Germany\"}}}`); change or clear them to try your own.",
+                "markdown": "## Table filters\n\nEvery table has a **Filter** row (one input per column). Enter applies a filter, Esc clears it. All filters of a table must match.\n\n| Filter | Meaning |\n|---|---|\n| `land` | text columns: **contains**, ignoring case. Numbers, dates, keys and choices: **equals** |\n| `S*`, `*land`, `B?rlin` | **wildcards**: `*` any characters, `?` one character - the whole value must match, ignoring case |\n| `=Germany` | **equals** exactly (also for text) |\n| `>500`, `>=500`, `<1`, `<=1` | **compares** - numbers as numbers, dates as dates |\n| `<>USA` (or `!=USA`) | **not equal** |\n\nThe space after an operator is optional (`> 500` works too), and the classic `~ text` (contains) still works.\n\nDates and numbers can be typed the way the table shows them (`7/4/1996` in English, `4.7.1996` in German) - they are converted when the filter is applied. The tables below start with filters set in their layout (`\"filter\"` on the column in the schema: `\"schema\": {\"properties\": {\"Country\": {\"filter\": \"=Germany\"}}}`); change or clear them to try your own.",
                 "class": "md:col-span-12"
             },
             {
                 "widget": "table",
-                "title": "Equals: Country = Germany",
+                "title": "Contains (text): Country land",
                 "database": "northwind",
                 "query": "nw-orders",
                 "perPage": 5,
                 "schema": {
                     "properties": {
                         "Country": {
-                            "filter": "Germany"
+                            "filter": "land"
                         }
                     }
                 },
@@ -28,14 +28,14 @@
             },
             {
                 "widget": "table",
-                "title": "Contains: Country ~ land",
+                "title": "Wildcard: Country S*",
                 "database": "northwind",
                 "query": "nw-orders",
                 "perPage": 5,
                 "schema": {
                     "properties": {
                         "Country": {
-                            "filter": "~ land"
+                            "filter": "S*"
                         }
                     }
                 },
@@ -43,14 +43,29 @@
             },
             {
                 "widget": "table",
-                "title": "Compare a number: Freight > 500",
+                "title": "Equals exactly: Country =Germany",
+                "database": "northwind",
+                "query": "nw-orders",
+                "perPage": 5,
+                "schema": {
+                    "properties": {
+                        "Country": {
+                            "filter": "=Germany"
+                        }
+                    }
+                },
+                "class": "md:col-span-6"
+            },
+            {
+                "widget": "table",
+                "title": "Compare a number: Freight >500",
                 "database": "northwind",
                 "query": "nw-orders",
                 "perPage": 5,
                 "schema": {
                     "properties": {
                         "Freight": {
-                            "filter": "> 500"
+                            "filter": ">500"
                         }
                     }
                 },
@@ -58,17 +73,17 @@
             },
             {
                 "widget": "table",
-                "title": "Compare a date, combined: USA, ordered from May 1998",
+                "title": "Compare a date, combined: =USA, ordered from May 1998",
                 "database": "northwind",
                 "query": "nw-orders",
                 "perPage": 5,
                 "schema": {
                     "properties": {
                         "Country": {
-                            "filter": "USA"
+                            "filter": "=USA"
                         },
                         "Ordered": {
-                            "filter": ">= 1998-05-01"
+                            "filter": ">=1998-05-01"
                         }
                     }
                 },
@@ -76,17 +91,17 @@
             },
             {
                 "widget": "table",
-                "title": "Not equal: Country <> USA, Freight < 1",
+                "title": "Not equal: Country <>USA, Freight <1",
                 "database": "northwind",
                 "query": "nw-orders",
                 "perPage": 5,
                 "schema": {
                     "properties": {
                         "Country": {
-                            "filter": "<> USA"
+                            "filter": "<>USA"
                         },
                         "Freight": {
-                            "filter": "< 1"
+                            "filter": "<1"
                         }
                     }
                 },
@@ -106,13 +121,26 @@
                 "class": "md:col-span-6"
             },
             {
+                "widget": "table",
+                "title": "Arrays with a wildcard: a tag matching \"s*\"",
+                "expression": "[{\"user\": \"ann\", \"tags\": [\"admin\", \"sales\"]}, {\"user\": \"bob\", \"tags\": [\"sales\"]}, {\"user\": \"cid\", \"tags\": [\"admin\"]}, {\"user\": \"dan\", \"tags\": []}]",
+                "schema": {
+                    "properties": {
+                        "tags": {
+                            "filter": "s*"
+                        }
+                    }
+                },
+                "class": "md:col-span-6"
+            },
+            {
                 "widget": "markdown",
                 "class": "md:col-span-12",
-                "markdown": "### Database tables\n\nA table that shows a database table (a table page, or `\"database\"` + `\"table\"` in the layout) does not load the whole table: it asks the server for one page at a time. The server's table API (`/rest/database/crud/{database}/{table}`) can only filter by **equality**: its arguments are column = value pairs, joined with *and*. So:\n\n- **equality filters** (`Germany`) run on the server, together with sorting and paging - they work on tables of any size\n- **filters with an operator** (`~ text`, `> 100`, `<> USA`, ...) cannot be sent to the server. The table then reads up to 1000 rows (with the equality filters and the sort already applied by the server) and applies the operators in the browser. On tables with more rows than that the result can be incomplete; a note under the table says so.\n\nORDERS has 830 rows, so the example below is complete. Query results (the tables above) are always filtered in the browser - the query returns all of its rows anyway."
+                "markdown": "### Database tables\n\nA table that shows a database table (a table page, or `\"database\"` + `\"table\"` in the layout) does not load the whole table: it asks the server for one page at a time. **All filters run on the server**, together with sorting and paging, so they work on tables of any size:\n\n- equality (`=Germany`, or a plain value on a number, date or key column) is sent as the table API's `arguments`\n- the other filters (contains, wildcards, comparisons, not equal) are sent as its `filter` parameter: `/rest/database/crud/{database}/{table}?filter=[{\"column\": \"SHIP_COUNTRY\", \"op\": \"LIKE\", \"value\": \"*land\"}]`. SQL databases turn them into the query's `where` clause (contains and wildcards become a case-insensitive `LIKE`); other databases (MongoDB, RDF, ...) apply them on the server before paging.\n\nWhether a plain value means *contains* or *equals* depends on the column's type in the table metadata: in the example below, `CUSTOMER_ID` is a key (equals), `SHIP_COUNTRY` is text (contains). Query and expression results (the tables above) are filtered in the browser with the same rules - the query returns all of its rows anyway."
             },
             {
                 "widget": "table",
-                "title": "Database table ORDERS: SHIP_COUNTRY = Germany (server), FREIGHT > 100 (browser)",
+                "title": "Database table ORDERS: CUSTOMER_ID = ERNSH (key), SHIP_COUNTRY *ria, FREIGHT >100",
                 "database": "northwind",
                 "table": "ORDERS",
                 "perPage": 5,
@@ -125,11 +153,14 @@
                 ],
                 "schema": {
                     "properties": {
+                        "CUSTOMER_ID": {
+                            "filter": "ERNSH"
+                        },
                         "SHIP_COUNTRY": {
-                            "filter": "Germany"
+                            "filter": "*ria"
                         },
                         "FREIGHT": {
-                            "filter": "> 100"
+                            "filter": ">100"
                         }
                     }
                 },
