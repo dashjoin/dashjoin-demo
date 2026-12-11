@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "product-qr: a pre-built React widget of the demo app. Build: npm install, then npx dashjoin-widget-build product-qr in the app folder",
+  "dependencies": {
+    "react-qr-code": "^2.0.18"
+  }
+}

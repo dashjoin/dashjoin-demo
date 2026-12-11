@@ -8,7 +8,7 @@
         "children": [
             {
                 "widget": "markdown",
-                "markdown": "A runtime React widget is TSX in `model/widget/<ID>.tsx`, registered by `model/widget/<ID>.json`. The UI compiles it in the browser, no build. It imports from a fixed list of modules: `react`, `react-dom`, `@dashjoin/sdk`, `@dashjoin/ui`, `leaflet`, `chart.js`, `marked`."
+                "markdown": "A runtime React widget is TSX in `model/widget/<ID>.tsx`, registered by `model/widget/<ID>.json`. The UI compiles it in the browser, no build. It imports from a fixed list of modules: `react`, `react-dom`, `@dashjoin/sdk`, `@dashjoin/ui`, `leaflet`, `chart.js`, `marked`. A widget that needs npm packages is pre-built instead (see below)."
             },
             {
                 "widget": "markdown",
@@ -28,6 +28,15 @@
                 "widget": "delivery-signature",
                 "title": "Delivery signature",
                 "order": 10248
+            },
+            {
+                "widget": "markdown",
+                "markdown": "**A pre-built widget with npm packages.** `product-qr` ([widgets/product-qr/index.tsx](https://github.com/dashjoin/dashjoin-demo/blob/main/widgets/product-qr/index.tsx)) renders the npm React component [react-qr-code](https://github.com/rosskhanas/react-qr-code), which a TSX widget cannot import. `npx dashjoin-widget-build product-qr` bundles it into `assets/widgets/product-qr/` and points `model/widget/product-qr.json` at the build. React and the Dashjoin SDK are not bundled: the widget uses the UI's, so `useExpression` works as in any widget. Scan the code to open the product."
+            },
+            {
+                "widget": "product-qr",
+                "title": "Product QR code",
+                "expression": "$read('northwind', 'PRODUCTS', 11)"
             }
         ]
     }

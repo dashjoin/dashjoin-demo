@@ -1,0 +1,7 @@
+{
+    "ID": "product-qr",
+    "layout": {
+        "widget": "react-component",
+        "module": "/assets/widgets/product-qr/index.055640d9.mjs"
+    }
+}

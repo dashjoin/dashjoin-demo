@@ -2,3 +2,4 @@ model/user/admin%40localhost.json
 djroles.properties
 djusers.properties
 model/.secrets.id
+widgets/*/node_modules/
