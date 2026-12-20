@@ -1,7 +1,9 @@
 # Dashjoin Demo: Northwind Traders
 
-An app built entirely from configuration on the Dashjoin Platform: the customers, orders and
-products of Northwind Traders, a small food trading company. Every page shows a few platform
+An app built entirely from configuration on the [Dashjoin platform](https://github.com/dashjoin/platform):
+the customers, orders and products of Northwind Traders, a small food trading company. It shows what a
+Dashjoin app consists of: only the essential logic (queries, rules and integrations) plus page layouts,
+all in readable files, whether AI or a person builds them. Every page shows a few platform
 features in a setting where they make sense, and ends with **How this page works**: which widgets
 and expressions it uses. The data is the Northwind sample database, which ships with the platform
 (an in-memory H2 database, created at startup from the platform's scripts, see
@@ -94,3 +96,7 @@ tests. Admins run them on the *Lint and tests* page, which also checks every lay
 
 Frontend: [test/](test) has app tests that click through the UI and check the results in the
 database (`npx @dashjoin/test`, see the `@dashjoin/test` package).
+
+## About Dashjoin
+
+[Dashjoin](https://dashjoin.com): build the software you need with AI, on an open ontology of your data. Verifiable agentic engineering, open source. See the [platform](https://github.com/dashjoin/platform) and the [documentation](https://dashjoin.github.io/platform).
